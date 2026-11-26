@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منتجات ستار فاشون | STAR FASHION</title>
+<meta name="description" content="تسوق أحدث منتجات ستار فاشون. اختار القسم والموديل والمقاس وتواصل معنا للطلب.">
+<meta name="theme-color" content="#080808">
+<style>
+:root{--bg:#080808;--panel:#141414;--line:#292929;--muted:#aaa;--orange:#f05a20;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+header{position:sticky;top:0;z-index:5;background:#080808ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;letter-spacing:1px;font-size:20px}.logo b{color:var(--orange)}
+.back{border:1px solid var(--line);border-radius:30px;padding:7px 14px;color:#ddd;font-size:13px}
+main{max-width:1100px;margin:auto;padding:25px 18px 70px}
+.hero{text-align:center;padding:24px 0 20px}.hero h1{font-size:clamp(30px,6vw,48px);margin:0 0 5px;font-weight:900}.hero h1 span{color:var(--orange)}.hero p{color:var(--muted);margin:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.search{flex:1;min-width:210px;background:var(--panel);border:1px solid var(--line);color:white;border-radius:12px;padding:12px 15px;outline:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:var(--panel);color:#ddd;border:1px solid var(--line);padding:9px 15px;border-radius:25px;cursor:pointer}
+.filters button.active{background:var(--orange);border-color:var(--orange);color:white}
+.status{color:var(--muted);text-align:center;padding:25px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}
+.photo{aspect-ratio:4/4.5;background:#202020;position:relative}.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.discount{position:absolute;top:10px;right:10px;background:var(--orange);padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.info{padding:13px}.name{font-weight:800;font-size:16px;margin:0 0 4px}.sku,.meta{color:var(--muted);font-size:12px}
+.price{display:flex;gap:9px;align-items:center;margin:9px 0}.now{font-size:19px;font-weight:900}.old{color:#888;text-decoration:line-through;font-size:13px}
+.view{width:100%;border:0;border-radius:10px;padding:10px;background:white;color:#111;font-weight:800;cursor:pointer;margin-top:8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:45px 10px}
+footer{text-align:center;color:#777;border-top:1px solid var(--line);padding:22px;font-size:12px}
+dialog{width:min(540px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:18px;background:#111;color:white;padding:0}
+dialog::backdrop{background:#000b}.modal-img{width:100%;max-height:330px;object-fit:cover;background:#222}.modal-body{padding:18px}.modal-body h2{margin:0 0 5px}.sizes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.size{border:1px solid #555;padding:5px 12px;border-radius:8px;font-size:13px}.actions{display:flex;gap:9px;margin-top:18px}.actions a,.close{flex:1;text-align:center;border:0;border-radius:10px;padding:11px;font-weight:bold;cursor:pointer}.order{background:var(--orange);color:white}.close{background:#333;color:white}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info{padding:10px}.name{font-size:14px}.now{font-size:17px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.photo{aspect-ratio:1/1.15}}
+</style>
+</head>
+<body>
+<header><div class="head"><a class="logo" href="./index.html">STAR <b>FASHION</b></a><a class="back" href="./index.html">الصفحة الرئيسية ←</a></div></header>
+<main>
+<section class="hero"><h1>اختار <span>ستايلك</span></h1><p>تصفح الموديلات المتاحة واختار المقاس المناسب</p></section>
+<div class="controls"><input id="search" class="search" type="search" placeholder="ابحث باسم المنتج أو كود الموديل..."><div class="filters" id="filters"><button class="active" data-filter="الكل">الكل</button><button data-filter="رجالي">رجالي</button><button data-filter="أطفال">أطفال</button><button data-filter="محير">محير</button></div></div>
+<div id="status" class="status">جاري تحميل المنتجات...</div><section id="products" class="grid" aria-live="polite"></section>
+</main>
+<footer>STAR FASHION · مول صيدناوي العتبة · الدور الثاني · مكتب 25</footer>
+<dialog id="details"><img id="dImage" class="modal-img" alt=""><div class="modal-body"><h2 id="dName"></h2><div id="dSku" class="sku"></div><p id="dDesc" class="meta"></p><div id="dPrice" class="price"></div><strong>المقاسات المتاحة</strong><div id="dSizes" class="sizes"></div><div class="actions"><a id="orderLink" class="order" target="_blank" rel="noopener">اطلب عبر واتساب</a><button class="close" id="closeModal">إغلاق</button></div></div></dialog>
+<script>
+const SUPABASE_URL='https://kqhqjxvtxemleuujfesf.supabase.co';
+const SUPABASE_KEY='sb_publishable_f4rVq8Q9oGqaaCWac1dmQA_SmeVwPsi';
+const headers={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY};
+const $=id=>document.getElementById(id);
+let allProducts=[],activeFilter='الكل';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n||0))+' جنيه';
+async function get(path){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function load(){
+ try{
+  const products=await get('products?select=id,sku,name,description,price,compare_at_price,main_image_url,audience,fabric,design,category_id&is_published=eq.true&order=created_at.desc');
+  const ids=products.map(p=>p.id);
+  if(!ids.length){allProducts=[];render();return}
+  const inList='('+ids.join(',')+')';
+  const [variants,images]=await Promise.all([
+   get('product_variants?select=product_id,size,color,is_active&product_id=in.'+encodeURIComponent(inList)+'&is_active=eq.true'),
+   get('product_images?select=product_id,image_url,sort_order&product_id=in.'+encodeURIComponent(inList)+'&order=sort_order.asc')
+  ]);
+  allProducts=products.map(p=>({...p,variants:variants.filter(v=>v.product_id===p.id),images:images.filter(i=>i.product_id===p.id)}));
+  render();
+ }catch(e){$('status').textContent='تعذر تحميل المنتجات حاليًا. حاول تحديث الصفحة.';console.error(e)}
+}
+function render(){
+ const q=$('search').value.trim().toLowerCase();
+ const list=allProducts.filter(p=>(activeFilter==='الكل'||p.audience===activeFilter)&&[p.name,p.sku,p.fabric,p.design].some(x=>String(x||'').toLowerCase().includes(q)));
+ $('status').textContent=list.length?('عدد المنتجات: '+list.length):'';
+ $('products').innerHTML=list.length?list.map(p=>{
+  const img=p.main_image_url||p.images[0]?.image_url||'';
+  const discount=p.compare_at_price&&Number(p.compare_at_price)>Number(p.price);
+  return '<article class="card"><div class="photo">'+(img?'<img loading="lazy" src="'+esc(img)+'" alt="'+esc(p.name)+'">':'')+(discount?'<span class="discount">عرض خاص</span>':'')+'</div><div class="info"><h3 class="name">'+esc(p.name)+'</h3><div class="sku">كود: '+esc(p.sku||'—')+'</div><div class="price"><span class="now">'+money(p.price)+'</span>'+(discount?'<span class="old">'+money(p.compare_at_price)+'</span>':'')+'</div><button class="view" data-id="'+esc(p.id)+'">التفاصيل والمقاسات</button></div></article>'
+ }).join(''):'<div class="empty">لا توجد منتجات مطابقة حاليًا.</div>';
+ document.querySelectorAll('.view').forEach(b=>b.addEventListener('click',()=>showProduct(b.dataset.id)));
+}
+function showProduct(id){
+ const p=allProducts.find(x=>x.id===id);if(!p)return;
+ const img=p.main_image_url||p.images[0]?.image_url||'';
+ $('dImage').src=img;$('dImage').alt=p.name;$('dName').textContent=p.name;$('dSku').textContent='كود الموديل: '+(p.sku||'—');
+ $('dDesc').textContent=[p.audience,p.fabric,p.design].filter(Boolean).join(' · ');
+ $('dPrice').innerHTML='<span class="now">'+money(p.price)+'</span>'+(p.compare_at_price&&Number(p.compare_at_price)>Number(p.price)?'<span class="old">'+money(p.compare_at_price)+'</span>':'');
+ $('dSizes').innerHTML=p.variants.length?p.variants.map(v=>'<span class="size">'+esc(v.size)+(v.color&&v.color!=='غير محدد'?' · '+esc(v.color):'')+'</span>').join(''):'<span class="meta">المقاسات غير محددة حاليًا — تواصل معنا للتأكيد</span>';
+ const msg='مرحبًا STAR FASHION، أريد الاستفسار عن المنتج '+p.name+' - كود '+(p.sku||'')+' - السعر '+p.price+' جنيه.';
+ $('orderLink').href='https://wa.me/201015804519?text='+encodeURIComponent(msg);
+ $('details').showModal();
+}
+$('search').addEventListener('input',render);
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('closeModal').addEventListener('click',()=>$('details').close());
+load();
+</script>
+</body>
+</html>
