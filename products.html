@@ -59,7 +59,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
 
 <dialog id="details"><div class="modal-top"><strong>تفاصيل المنتج</strong><button class="x" id="closeDetails" aria-label="إغلاق">×</button></div><div class="detail-layout"><div><div class="gallery-main"><img id="dImage" alt=""><button class="gallery-arrow prev" id="prevImage" aria-label="الصورة السابقة">›</button><button class="gallery-arrow next" id="nextImage" aria-label="الصورة التالية">‹</button></div><div class="thumbs" id="thumbs"></div></div><div class="details"><h2 id="dName"></h2><div id="dSku" class="detail-meta"></div><p id="dDesc" class="detail-meta"></p><div id="dPrice" class="detail-price"></div><div class="option-title">اختار اللون</div><div id="dColors" class="options"></div><div class="option-title">حدد الكمية لكل مقاس (تقدر تختار أكتر من مقاس)</div><div id="dSizes" class="size-list"></div><button class="add" id="addToCart">أضف الاختيارات إلى السلة</button><div class="detail-note">اختار كمية كل مقاس، وبعدها أضف المنتج للسلة. تقدر ترجع تختار موديلات تانية قبل إرسال الطلب.</div></div></div></dialog>
 
-<dialog id="cartDialog"><div class="modal-top"><strong>سلة مشترياتك</strong><button class="x" id="closeCart" aria-label="إغلاق">×</button></div><div class="cart-content"><div id="cartItems"></div><div class="cart-total"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div><button id="checkout" class="checkout">إرسال الطلب عبر واتساب</button></div></dialog>
+<dialog id="cartDialog"><div class="modal-top"><strong>سلة مشترياتك</strong><button class="x" id="closeCart" aria-label="إغلاق">×</button></div><div class="cart-content"><div id="cartItems"></div><div class="cart-total"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div><button id="checkout" class="checkout">إرسال الطلب عبر واتساب</button></div></dialog><div id="toast" class="toast" role="status"></div>
 
 <script>
 const SUPABASE_URL='https://kqhqjxvtxemleuujfesf.supabase.co';
@@ -114,7 +114,7 @@ function renderGallery(){
 }
 function renderOptions(id,items,selected,type){
  $(id).innerHTML=items.length?items.map(v=>'<button class="option '+(v===selected?'selected':'')+'" data-value="'+esc(v)+'">'+esc(v)+'</button>').join(''):'<span class="detail-meta">غير محدد</span>';
- $(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(type==='size')selectedSize=b.dataset.value;else selectedColor=b.dataset.value;renderOptions(id,items,type==='size'?selectedSize:selectedColor,type)}));
+ $(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{selectedColor=b.dataset.value;renderOptions(id,items,selectedColor,'color')}));
 }
 function updateCartCount(){$('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0)}
 function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
