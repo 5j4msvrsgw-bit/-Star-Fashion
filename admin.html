@@ -24,13 +24,14 @@
 </section></div>
 <script>
 const URL='https://kqhqjxvtxemleuujfesf.supabase.co',KEY='sb_publishable_f4rVq8Q9oGqaaCWac1dmQA_SmeVwPsi';
+if(!window.supabase){document.getElementById('loginMsg').textContent='مكتبة تسجيل الدخول لم يتم تحميلها. حدّث الصفحة أو جرّب متصفحًا آخر.';throw new Error('Supabase JS library unavailable');}
 const db=supabase.createClient(URL,KEY);const $=id=>document.getElementById(id);let products=[],categories=[],current=null,images=[],variants=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n||0))+' ج';
 function msg(el,s){$(el).textContent=s}
 async function session(){const {data:{session}}=await db.auth.getSession();if(session)await enter();else{$('login').classList.remove('hidden');$('app').classList.add('hidden')}}
 async function enter(){const {data:{user}}=await db.auth.getUser();if(!user)return;const role=user.app_metadata?.role;if(role!=='admin'){await db.auth.signOut();msg('loginMsg','هذا الحساب ليس لديه صلاحية الإدارة.');return} $('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');await loadAll()}
-$('loginForm').onsubmit=async e=>{e.preventDefault();msg('loginMsg','جارٍ تسجيل الدخول...');const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){msg('loginMsg','تعذر الدخول: '+error.message);return}await enter()};
+$('loginForm').onsubmit=async e=>{e.preventDefault();const btn=$('loginForm').querySelector('button[type=submit],button:not([type])');btn.disabled=true;btn.textContent='جارٍ التحقق...';msg('loginMsg','جارٍ الاتصال بخدمة تسجيل الدخول...');try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){msg('loginMsg','فشل تسجيل الدخول: '+error.message);return}if(!data?.user){msg('loginMsg','لم يتم إرجاع حساب من خدمة الدخول.');return}msg('loginMsg','تم التحقق من الحساب، جارٍ تحميل لوحة الإدارة...');await enter()}catch(err){msg('loginMsg','حدث خطأ أثناء الدخول: '+(err?.message||'خطأ غير معروف')+' — تأكد من الاتصال بالإنترنت ثم أعد المحاولة.')}finally{btn.disabled=false;btn.textContent='دخول'}};
 $('logout').onclick=async()=>{await db.auth.signOut();location.reload()};
 db.auth.onAuthStateChange((_event,session)=>{if(!session){$('app').classList.add('hidden');$('login').classList.remove('hidden')}});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['products','orders','customers'].forEach(t=>$(t+'Tab').classList.toggle('hidden',t!==b.dataset.tab));if(b.dataset.tab==='orders')loadOrders();if(b.dataset.tab==='customers')loadCustomers()});
