@@ -52,7 +52,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
 <header><div class="head"><a class="logo" href="./index.html">STAR <b>FASHION</b></a><div class="head-actions"><a class="back" href="./index.html">الرئيسية ←</a><button class="cart-open" id="openCart">السلة <span class="cart-count" id="cartCount">0</span></button></div></div></header>
 <main>
 <section class="hero"><div class="eyebrow">STAR FASHION COLLECTION</div><h1>اختار <span>ستايلك</span></h1><p>اكتشف الموديلات، شوف التفاصيل والصور، واختار المقاس واللون المناسب</p></section>
-<div class="toolbar"><input id="search" class="search" type="search" placeholder="ابحث باسم المنتج أو كود الموديل..."><div class="filters" id="filters"><button class="active" data-filter="الكل">الكل</button><button data-filter="رجالي">رجالي</button><button data-filter="أطفال">أطفال</button><button data-filter="محير">محير</button></div></div>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="ابحث باسم المنتج أو كود الموديل..."><div class="filters" id="filters"><button class="active" data-filter="الكل">الكل</button><button data-filter="رجالي">رجالي</button></div></div>
 <div class="result-line"><span id="status">جاري تحميل المنتجات...</span><span>تسوق بسهولة عبر واتساب</span></div><section id="products" class="grid" aria-live="polite"></section>
 </main>
 <footer>STAR FASHION · مول صيدناوي العتبة · الدور الثاني · مكتب 25</footer>
@@ -66,7 +66,7 @@ const SUPABASE_URL='https://kqhqjxvtxemleuujfesf.supabase.co';
 const SUPABASE_KEY='sb_publishable_f4rVq8Q9oGqaaCWac1dmQA_SmeVwPsi';
 const headers={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY};
 const $=id=>document.getElementById(id);
-let allProducts=[],activeFilter='الكل',selectedProduct=null,selectedImage=0,selectedColor='',sizeQuantities={},cart=[];
+let allProducts=[],activeFilter='رجالي',selectedProduct=null,selectedImage=0,selectedColor='',sizeQuantities={},cart=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n||0))+' جنيه';
 async function get(path){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
@@ -143,7 +143,7 @@ $('nextImage').addEventListener('click',()=>{const n=selectedProduct.gallery.len
 $('addToCart').addEventListener('click',addToCart);
 $('openCart').addEventListener('click',()=>{renderCart();$('cartDialog').showModal()});
 $('closeCart').addEventListener('click',()=>$('cartDialog').close());
-$('checkout').addEventListener('click',()=>{
+$('checkout').addEventListener('click',async()=>{
  if(!cart.length)return;
  const form=$('customerForm');
  if(!form.reportValidity())return;
