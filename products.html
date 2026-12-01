@@ -76,10 +76,10 @@ async function load(){
   const ids=products.map(p=>p.id);if(!ids.length){allProducts=[];render();return}
   const inList='('+ids.join(',')+')';
   const [variants,images]=await Promise.all([
-   get('product_variants?select=product_id,size,color,is_active&product_id=in.'+encodeURIComponent(inList)+'&is_active=eq.true'),
-   get('product_images?select=product_id,image_url,sort_order&product_id=in.'+encodeURIComponent(inList)+'&order=sort_order.asc')
+   get('product_variants?select=id,product_id,size,color,is_active&product_id=in.'+encodeURIComponent(inList)+'&is_active=eq.true'),
+   get('product_images?select=product_id,image_url,sort_order,color&product_id=in.'+encodeURIComponent(inList)+'&order=sort_order.asc')
   ]);
-  allProducts=products.map(p=>{const extras=images.filter(i=>i.product_id===p.id).map(i=>i.image_url).filter(Boolean);const gallery=[p.main_image_url,...extras].filter((u,i,a)=>u&&a.indexOf(u)===i);return {...p,variants:variants.filter(v=>v.product_id===p.id),gallery}});
+  allProducts=products.map(p=>{const productImages=images.filter(i=>i.product_id===p.id);const extras=productImages.map(i=>i.image_url).filter(Boolean);const gallery=[p.main_image_url,...extras].filter((u,i,a)=>u&&a.indexOf(u)===i);return {...p,variants:variants.filter(v=>v.product_id===p.id),productImages,gallery}});
   render();
  }catch(e){$('status').textContent='تعذر تحميل المنتجات حاليًا. حاول تحديث الصفحة.';$('products').innerHTML='<div class="state">حصلت مشكلة أثناء تحميل المنتجات. تأكد من اتصال الإنترنت وحاول مرة أخرى.</div>';console.error(e)}
 }
@@ -122,7 +122,7 @@ function addToCart(){
  if(!selectedProduct)return;
  const chosen=Object.entries(sizeQuantities).filter(([s,q])=>q>0);
  if(!chosen.length){showToast('حدد كمية لمقاس واحد على الأقل');return}
- chosen.forEach(([size,qty])=>{const key=[selectedProduct.id,size,selectedColor].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,color:selectedColor,qty})});
+ chosen.forEach(([size,qty])=>{const variant=selectedProduct.variants.find(v=>v.size===size&&(!selectedColor||v.color===selectedColor));if(!variant)return;const key=[selectedProduct.id,size,selectedColor].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,color:selectedColor,variant_id:variant.id,qty})});
  updateCartCount();$('details').close();showToast('اتضافت اختياراتك للسلة. كمل تسوق باقي الموديلات');
 }
 function renderCart(){
@@ -150,7 +150,9 @@ $('checkout').addEventListener('click',()=>{
  const lines=cart.map((x,i)=>(i+1)+') '+x.product.name+' | كود '+(x.product.sku||'—')+' | '+(x.size?'المقاس '+x.size+' | ':'')+(x.color?'اللون '+x.color+' | ':'')+'الكمية '+x.qty+' | '+money(Number(x.product.price)*x.qty));
  const total=cart.reduce((sum,x)=>sum+Number(x.product.price||0)*x.qty,0);
  const message='مرحبًا STAR FASHION، أريد تأكيد الطلب التالي:\nبيانات العميل:\nالاسم: '+name+'\nرقم الموبايل: '+phone+'\nالعنوان: '+address+(notes?'\nملاحظات: '+notes:'')+'\n\nتفاصيل الطلب:\n'+lines.join('\n')+'\nالإجمالي: '+money(total)+'\nمن فضلكم أكدوا التوافر والتفاصيل.';
- window.open('https://wa.me/201015804519?text='+encodeURIComponent(message),'_blank','noopener');
+ const payload={name,phone,address,notes,items:cart.map(x=>({product_id:x.product.id,variant_id:x.variant_id,quantity:x.qty}))};
+ $('checkout').disabled=true;$('checkout').textContent='جارٍ تسجيل الطلب...';
+ try{const response=await fetch(SUPABASE_URL+'/functions/v1/create-store-order',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload)});const saved=await response.json();if(!response.ok||!saved.ok)throw new Error(saved.error||'تعذر حفظ الطلب');const finalMessage='رقم الطلب: #'+saved.order_number+'\n'+message;window.open('https://wa.me/201015804519?text='+encodeURIComponent(finalMessage),'_blank','noopener');cart=[];updateCartCount();renderCart();$('cartDialog').close();showToast('تم تسجيل الطلب بنجاح');}catch(err){showToast(err.message||'تعذر تسجيل الطلب');}finally{$('checkout').disabled=!cart.length;$('checkout').textContent='تأكيد وإرسال الطلب عبر واتساب';}
 });
 load();
 </script>
