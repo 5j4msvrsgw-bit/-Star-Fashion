@@ -94,13 +94,16 @@ function render(){
  document.querySelectorAll('.view').forEach(b=>b.addEventListener('click',()=>showProduct(b.dataset.id)));
 }
 function showProduct(id){
- const p=allProducts.find(x=>x.id===id);if(!p)return;selectedProduct=p;selectedImage=0;quantity=1;
+ const p=allProducts.find(x=>x.id===id);if(!p)return;selectedProduct=p;selectedImage=0;sizeQuantities={};
  const sizes=[...new Set(p.variants.map(v=>v.size).filter(Boolean))],colors=[...new Set(p.variants.map(v=>v.color).filter(c=>c&&c!=='غير محدد'))];
- selectedSize=sizes[0]||'';selectedColor=colors[0]||'';
+ selectedColor=colors[0]||'';sizes.forEach(s=>sizeQuantities[s]=0);
  $('dName').textContent=p.name;$('dSku').textContent='كود الموديل: '+(p.sku||'—');$('dDesc').textContent=[p.audience,p.fabric,p.design].filter(Boolean).join(' · ');
  $('dPrice').innerHTML='<span class="now">'+money(p.price)+'</span>'+(p.compare_at_price&&Number(p.compare_at_price)>Number(p.price)?'<span class="old">'+money(p.compare_at_price)+'</span>':'');
- renderGallery();renderSizeRows(sizes);renderOptions('dColors',colors,selectedColor,'color');
- $('details').showModal();
+ renderGallery();renderSizeRows(sizes);renderOptions('dColors',colors,selectedColor,'color');$('details').showModal();
+}
+function renderSizeRows(sizes){
+ $('dSizes').innerHTML=sizes.length?sizes.map((s,i)=>'<div class="size-line"><strong>'+esc(s)+'</strong><div class="qty-control"><button type="button" data-size="'+esc(s)+'" data-step="-1">−</button><span id="sizeQty'+i+'">0</span><button type="button" data-size="'+esc(s)+'" data-step="1">+</button></div></div>').join(''):'<div class="detail-meta">المقاسات غير مسجلة لهذا المنتج</div>';
+ $('dSizes').querySelectorAll('button[data-size]').forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.size;sizeQuantities[s]=Math.max(0,Math.min(50,(sizeQuantities[s]||0)+Number(b.dataset.step)));$('sizeQty'+sizes.indexOf(s)).textContent=sizeQuantities[s]}));
 }
 function renderGallery(){
  const imgs=selectedProduct?.gallery||[];const src=imgs[selectedImage]||'';
@@ -114,11 +117,13 @@ function renderOptions(id,items,selected,type){
  $(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(type==='size')selectedSize=b.dataset.value;else selectedColor=b.dataset.value;renderOptions(id,items,type==='size'?selectedSize:selectedColor,type)}));
 }
 function updateCartCount(){$('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0)}
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 function addToCart(){
  if(!selectedProduct)return;
- const key=[selectedProduct.id,selectedSize,selectedColor].join('|');const existing=cart.find(x=>x.key===key);
- if(existing)existing.qty+=quantity;else cart.push({key,product:selectedProduct,size:selectedSize,color:selectedColor,qty:quantity});
- updateCartCount();$('details').close();renderCart();$('cartDialog').showModal();
+ const chosen=Object.entries(sizeQuantities).filter(([s,q])=>q>0);
+ if(!chosen.length){showToast('حدد كمية لمقاس واحد على الأقل');return}
+ chosen.forEach(([size,qty])=>{const key=[selectedProduct.id,size,selectedColor].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,color:selectedColor,qty})});
+ updateCartCount();$('details').close();showToast('اتضافت اختياراتك للسلة. كمل تسوق باقي الموديلات');
 }
 function renderCart(){
  const box=$('cartItems');
@@ -133,8 +138,6 @@ $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-
 $('closeDetails').addEventListener('click',()=>$('details').close());
 $('prevImage').addEventListener('click',()=>{const n=selectedProduct.gallery.length;if(n){selectedImage=(selectedImage+n-1)%n;renderGallery()}});
 $('nextImage').addEventListener('click',()=>{const n=selectedProduct.gallery.length;if(n){selectedImage=(selectedImage+1)%n;renderGallery()}});
-$('minusQty').addEventListener('click',()=>{quantity=Math.max(1,quantity-1);$('qty').textContent=quantity});
-$('plusQty').addEventListener('click',()=>{quantity=Math.min(20,quantity+1);$('qty').textContent=quantity});
 $('addToCart').addEventListener('click',addToCart);
 $('openCart').addEventListener('click',()=>{renderCart();$('cartDialog').showModal()});
 $('closeCart').addEventListener('click',()=>$('cartDialog').close());
