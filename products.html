@@ -95,8 +95,8 @@ function render(){
 }
 function showProduct(id){
  const p=allProducts.find(x=>x.id===id);if(!p)return;selectedProduct=p;selectedImage=0;sizeQuantities={};
- const sizes=[...new Set(p.variants.map(v=>v.size).filter(Boolean))],colors=[...new Set(p.variants.map(v=>v.color).filter(c=>c&&c!=='غير محدد'))];
- selectedColor=colors[0]||'';sizes.forEach(s=>sizeQuantities[s]=0);
+ const colors=[...new Set(p.variants.map(v=>v.color).filter(c=>c&&c!=='غير محدد'))];selectedColor=colors[0]||'';
+ const sizes=getAvailableSizes();sizes.forEach(s=>sizeQuantities[s]=0);
  $('dName').textContent=p.name;$('dSku').textContent='كود الموديل: '+(p.sku||'—');$('dDesc').textContent=[p.audience,p.fabric,p.design].filter(Boolean).join(' · ');
  $('dPrice').innerHTML='<span class="now">'+money(p.price)+'</span>'+(p.compare_at_price&&Number(p.compare_at_price)>Number(p.price)?'<span class="old">'+money(p.compare_at_price)+'</span>':'');
  renderGallery();renderSizeRows(sizes);renderOptions('dColors',colors,selectedColor,'color');$('details').showModal();
@@ -105,16 +105,18 @@ function renderSizeRows(sizes){
  $('dSizes').innerHTML=sizes.length?sizes.map((s,i)=>'<div class="size-line"><strong>'+esc(s)+'</strong><div class="qty-control"><button type="button" data-size="'+esc(s)+'" data-step="-1">−</button><span id="sizeQty'+i+'">0</span><button type="button" data-size="'+esc(s)+'" data-step="1">+</button></div></div>').join(''):'<div class="detail-meta">المقاسات غير مسجلة لهذا المنتج</div>';
  $('dSizes').querySelectorAll('button[data-size]').forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.size;sizeQuantities[s]=Math.max(0,Math.min(50,(sizeQuantities[s]||0)+Number(b.dataset.step)));$('sizeQty'+sizes.indexOf(s)).textContent=sizeQuantities[s]}));
 }
+function getAvailableSizes(){if(!selectedProduct)return [];return [...new Set(selectedProduct.variants.filter(v=>!selectedColor||v.color===selectedColor||v.color==='غير محدد').map(v=>v.size).filter(Boolean))]}
 function renderGallery(){
- const imgs=selectedProduct?.gallery||[];const src=imgs[selectedImage]||'';
+ const all=selectedProduct?.productImages||[];const matching=selectedColor?all.filter(i=>i.color===selectedColor):[];const generic=all.filter(i=>!i.color);const chosen=matching.length?matching:generic;const base=selectedProduct?.main_image_url?[selectedProduct.main_image_url]:[];const imgs=[...chosen.map(i=>i.image_url),...base].filter((u,i,a)=>u&&a.indexOf(u)===i);selectedProduct.currentGallery=imgs;
+ const src=imgs[selectedImage]||imgs[0]||'';
  $('dImage').src=src;$('dImage').style.display=src?'block':'none';
  $('thumbs').innerHTML=imgs.length>1?imgs.map((u,i)=>'<button class="thumb '+(i===selectedImage?'active':'')+'" data-index="'+i+'"><img src="'+esc(u)+'" alt="صورة '+(i+1)+'"></button>').join(''):'';
  document.querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>{selectedImage=Number(b.dataset.index);renderGallery()}));
  $('prevImage').style.display=imgs.length>1?'block':'none';$('nextImage').style.display=imgs.length>1?'block':'none';
 }
 function renderOptions(id,items,selected,type){
- $(id).innerHTML=items.length?items.map(v=>'<button class="option '+(v===selected?'selected':'')+'" data-value="'+esc(v)+'">'+esc(v)+'</button>').join(''):'<span class="detail-meta">غير محدد</span>';
- $(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{selectedColor=b.dataset.value;renderOptions(id,items,selectedColor,'color')}));
+ $(id).innerHTML=items.length?items.map(v=>'<button type="button" class="option '+(v===selected?'selected':'')+'" data-value="'+esc(v)+'">'+esc(v)+'</button>').join(''):'<span class="detail-meta">غير محدد</span>';
+ $(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{selectedColor=b.dataset.value;selectedImage=0;const sizes=getAvailableSizes();const next={};sizes.forEach(s=>next[s]=sizeQuantities[s]||0);sizeQuantities=next;renderOptions(id,items,selectedColor,'color');renderSizeRows(sizes);renderGallery()}));
 }
 function updateCartCount(){$('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0)}
 function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
@@ -122,7 +124,7 @@ function addToCart(){
  if(!selectedProduct)return;
  const chosen=Object.entries(sizeQuantities).filter(([s,q])=>q>0);
  if(!chosen.length){showToast('حدد كمية لمقاس واحد على الأقل');return}
- chosen.forEach(([size,qty])=>{const variant=selectedProduct.variants.find(v=>v.size===size&&(!selectedColor||v.color===selectedColor));if(!variant)return;const key=[selectedProduct.id,size,selectedColor].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,color:selectedColor,variant_id:variant.id,qty})});
+ let added=0;for(const [size,qty] of chosen){const variant=selectedProduct.variants.find(v=>v.size===size&&(!selectedColor||v.color===selectedColor||v.color==='غير محدد'));if(!variant){showToast('المقاس '+size+' غير متاح باللون المختار');return}const key=[selectedProduct.id,size,variant.color||selectedColor].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,color:variant.color==='غير محدد'?'':(variant.color||selectedColor),variant_id:variant.id,qty});added++}if(!added){showToast('لا توجد مقاسات متاحة لهذا اللون');return}
  updateCartCount();$('details').close();showToast('اتضافت اختياراتك للسلة. كمل تسوق باقي الموديلات');
 }
 function renderCart(){
