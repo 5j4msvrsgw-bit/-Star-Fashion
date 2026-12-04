@@ -69,6 +69,12 @@ const $=id=>document.getElementById(id);
 let allProducts=[],activeFilter='رجالي',selectedProduct=null,selectedImage=0,selectedColor='',sizeQuantities={},cart=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n||0))+' جنيه';
+
+const analyticsSession=(()=>{try{let id=localStorage.getItem('sf_analytics_session');if(!id){id=crypto.randomUUID();localStorage.setItem('sf_analytics_session',id)}return id}catch(_){return crypto.randomUUID()}})();
+const analyticsDevice=(()=>{const ua=navigator.userAgent||'';return /iPad|Tablet|PlayBook/i.test(ua)?'tablet':/Mobi|Android|iPhone/i.test(ua)?'mobile':/Windows|Macintosh|Linux/i.test(ua)?'desktop':'other'})();
+const analyticsSource=(()=>{const p=new URLSearchParams(location.search);return (p.get('utm_source')||(document.referrer?(()=>{try{return new URL(document.referrer).hostname}catch(_){return 'referral'}})():'direct')).slice(0,100)})();
+function trackEvent(eventType,productId=null){try{fetch(SUPABASE_URL+'/rest/v1/store_analytics_events',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({session_id:analyticsSession,event_type:eventType,page_path:location.pathname,product_id:productId,referrer:document.referrer?(()=>{try{return new URL(document.referrer).origin}catch(_){return null}})():null,utm_source:analyticsSource,device_type:analyticsDevice})}).catch(()=>{})}catch(_){}}
+
 async function get(path){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function load(){
  try{
@@ -94,7 +100,7 @@ function render(){
  document.querySelectorAll('.view').forEach(b=>b.addEventListener('click',()=>showProduct(b.dataset.id)));
 }
 function showProduct(id){
- const p=allProducts.find(x=>x.id===id);if(!p)return;selectedProduct=p;selectedImage=0;sizeQuantities={};
+ const p=allProducts.find(x=>x.id===id);if(!p)return;trackEvent('product_view',p.id);selectedProduct=p;selectedImage=0;sizeQuantities={};
  const colors=[...new Set(p.variants.map(v=>v.color).filter(c=>c&&c!=='غير محدد'))];selectedColor=colors[0]||'';
  const sizes=getAvailableSizes();sizes.forEach(s=>sizeQuantities[s]=0);
  $('dName').textContent=p.name;$('dSku').textContent='كود الموديل: '+(p.sku||'—');$('dDesc').textContent=[p.audience,p.fabric,p.design].filter(Boolean).join(' · ');
@@ -120,18 +126,19 @@ function renderOptions(id,items,selected,type){
 }
 function updateCartCount(){$('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0)}
 function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function getSelectedColorImage(){if(!selectedProduct)return '';const imgs=selectedProduct.productImages||[];const matched=selectedColor?imgs.find(i=>i.color===selectedColor&&i.image_url):null;const generic=imgs.find(i=>!i.color&&i.image_url);return matched?.image_url||generic?.image_url||selectedProduct.main_image_url||selectedProduct.gallery?.[0]||''}
 function addToCart(){
  if(!selectedProduct)return;
  const chosen=Object.entries(sizeQuantities).filter(([s,q])=>q>0);
  if(!chosen.length){showToast('حدد كمية لمقاس واحد على الأقل');return}
- let added=0;for(const [size,qty] of chosen){const variant=selectedProduct.variants.find(v=>v.size===size&&(!selectedColor||v.color===selectedColor||v.color==='غير محدد'));if(!variant){showToast('المقاس '+size+' غير متاح باللون المختار');return}const key=[selectedProduct.id,size,variant.color||selectedColor].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,color:variant.color==='غير محدد'?'':(variant.color||selectedColor),variant_id:variant.id,qty});added++}if(!added){showToast('لا توجد مقاسات متاحة لهذا اللون');return}
- updateCartCount();$('details').close();showToast('اتضافت اختياراتك للسلة. كمل تسوق باقي الموديلات');
+ let added=0;for(const [size,qty] of chosen){const variant=selectedProduct.variants.find(v=>v.size===size&&(!selectedColor||v.color===selectedColor||v.color==='غير محدد'));if(!variant){showToast('المقاس '+size+' غير متاح باللون المختار');return}const key=[selectedProduct.id,size,variant.color||selectedColor].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,color:variant.color==='غير محدد'?'':(variant.color||selectedColor),variant_id:variant.id,image_url:getSelectedColorImage(),qty});added++}if(!added){showToast('لا توجد مقاسات متاحة لهذا اللون');return}
+ trackEvent('add_to_cart',selectedProduct.id);updateCartCount();$('details').close();showToast('اتضافت اختياراتك للسلة. كمل تسوق باقي الموديلات');
 }
 function renderCart(){
  const box=$('cartItems');
  if(!cart.length){box.innerHTML='<div class="cart-empty">السلة فارغة حاليًا. اختار الموديلات اللي عجبتك.</div>';$('checkout').disabled=true;$('cartTotal').textContent=money(0);return}
  $('checkout').disabled=false;
- box.innerHTML=cart.map((x,i)=>'<div class="cart-row"><img src="'+esc(x.product.gallery[0]||'')+'" alt=""><div><strong>'+esc(x.product.name)+'</strong><small>كود: '+esc(x.product.sku||'—')+' · '+(x.size?'مقاس '+esc(x.size):'')+(x.color?' · '+esc(x.color):'')+' · كمية '+x.qty+'</small><small>'+money(Number(x.product.price)*x.qty)+'</small></div><button class="remove" data-index="'+i+'">حذف</button></div>').join('');
+ box.innerHTML=cart.map((x,i)=>'<div class="cart-row"><img src="'+esc(x.image_url||x.product.gallery[0]||'')+'" alt=""><div><strong>'+esc(x.product.name)+'</strong><small>كود: '+esc(x.product.sku||'—')+' · '+(x.size?'مقاس '+esc(x.size):'')+(x.color?' · '+esc(x.color):'')+' · كمية '+x.qty+'</small><small>'+money(Number(x.product.price)*x.qty)+'</small></div><button class="remove" data-index="'+i+'">حذف</button></div>').join('');
  $('cartTotal').textContent=money(cart.reduce((sum,x)=>sum+Number(x.product.price||0)*x.qty,0));
  box.querySelectorAll('.remove').forEach(b=>b.addEventListener('click',()=>{cart.splice(Number(b.dataset.index),1);updateCartCount();renderCart()}));
 }
@@ -151,11 +158,13 @@ $('checkout').addEventListener('click',async()=>{
  if(!name||!phone||!address){showToast('من فضلك أكمل بيانات العميل المطلوبة');return}
  const lines=cart.map((x,i)=>(i+1)+') '+x.product.name+' | كود '+(x.product.sku||'—')+' | '+(x.size?'المقاس '+x.size+' | ':'')+(x.color?'اللون '+x.color+' | ':'')+'الكمية '+x.qty+' | '+money(Number(x.product.price)*x.qty));
  const total=cart.reduce((sum,x)=>sum+Number(x.product.price||0)*x.qty,0);
+ trackEvent('checkout_started');
  const message='مرحبًا STAR FASHION، أريد تأكيد الطلب التالي:\nبيانات العميل:\nالاسم: '+name+'\nرقم الموبايل: '+phone+'\nالعنوان: '+address+(notes?'\nملاحظات: '+notes:'')+'\n\nتفاصيل الطلب:\n'+lines.join('\n')+'\nالإجمالي: '+money(total)+'\nمن فضلكم أكدوا التوافر والتفاصيل.';
  const payload={name,phone,address,notes,items:cart.map(x=>({product_id:x.product.id,variant_id:x.variant_id,quantity:x.qty}))};
  $('checkout').disabled=true;$('checkout').textContent='جارٍ تسجيل الطلب...';
- try{const response=await fetch(SUPABASE_URL+'/functions/v1/create-store-order',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload)});const saved=await response.json();if(!response.ok||!saved.ok)throw new Error(saved.error||'تعذر حفظ الطلب');const finalMessage='رقم الطلب: #'+saved.order_number+'\n'+message;window.open('https://wa.me/201015804519?text='+encodeURIComponent(finalMessage),'_blank','noopener');cart=[];updateCartCount();renderCart();$('cartDialog').close();showToast('تم تسجيل الطلب بنجاح');}catch(err){showToast(err.message||'تعذر تسجيل الطلب');}finally{$('checkout').disabled=!cart.length;$('checkout').textContent='تأكيد وإرسال الطلب عبر واتساب';}
+ try{const response=await fetch(SUPABASE_URL+'/functions/v1/create-store-order',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload)});const saved=await response.json();if(!response.ok||!saved.ok)throw new Error(saved.error||'تعذر حفظ الطلب');const imageLines=(saved.items||[]).map((x,i)=>'صورة اللون المختار للمنتج '+(i+1)+': '+(x.image_url||'الصورة غير متاحة')).join('\\n');const finalMessage='رقم الطلب: #'+saved.order_number+'\\n'+message+'\\n\\nروابط صور الألوان المختارة:\\n'+imageLines;trackEvent('order_created');window.open('https://wa.me/201015804519?text='+encodeURIComponent(finalMessage),'_blank','noopener');cart=[];updateCartCount();renderCart();$('cartDialog').close();showToast('تم تسجيل الطلب بنجاح');}catch(err){showToast(err.message||'تعذر تسجيل الطلب');}finally{$('checkout').disabled=!cart.length;$('checkout').textContent='تأكيد وإرسال الطلب عبر واتساب';}
 });
+trackEvent('page_view');
 load();
 </script>
 </body>
