@@ -52,7 +52,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
 <header><div class="head"><a class="logo" href="./index.html">STAR <b>FASHION</b></a><div class="head-actions"><a class="back" href="./index.html">الرئيسية ←</a><button class="cart-open" id="openCart">السلة <span class="cart-count" id="cartCount">0</span></button></div></div></header>
 <main>
 <section class="hero"><div class="eyebrow">STAR FASHION COLLECTION</div><h1>اختار <span>ستايلك</span></h1><p>اكتشف الموديلات، شوف التفاصيل والصور، واختار المقاس واللون المناسب</p></section>
-<div class="toolbar"><input id="search" class="search" type="search" placeholder="ابحث باسم المنتج أو كود الموديل..."><div class="filters" id="filters"><button class="active" data-filter="رجالي">رجالي</button></div></div>
+<div class="toolbar"><input id="search" class="search" type="search" placeholder="ابحث باسم المنتج أو كود الموديل..."><div class="filters" id="filters"><button class="active" data-filter="رجالي">رجالي</button></div><button id="refreshProducts" type="button" style="border:1px solid #444;background:#202020;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;white-space:nowrap">تحديث المنتجات ↻</button></div>
 <div class="result-line"><span id="status">جاري تحميل المنتجات...</span><span>تسوق بسهولة عبر واتساب</span></div><section id="products" class="grid" aria-live="polite"></section>
 </main>
 <footer>STAR FASHION · مول صيدناوي العتبة · الدور الثاني · مكتب 25</footer>
@@ -76,7 +76,7 @@ const analyticsSource=(()=>{const p=new URLSearchParams(location.search);return 
 const analyticsVisitorType=(()=>{try{const k='sf_analytics_first_seen';if(localStorage.getItem(k))return 'returning';localStorage.setItem(k,new Date().toISOString());return 'new'}catch(_){return 'new'}})();
 function trackEvent(eventType,productId=null){try{fetch(SUPABASE_URL+'/rest/v1/store_analytics_events',{method:'POST',headers:{...headers,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({session_id:analyticsSession,event_type:eventType,page_path:location.pathname,product_id:productId,referrer:document.referrer?(()=>{try{return new URL(document.referrer).origin}catch(_){return null}})():null,utm_source:analyticsSource,device_type:analyticsDevice,visitor_type:analyticsVisitorType})}).catch(()=>{})}catch(_){}}
 
-async function get(path){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function get(path){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 async function load(){
  try{
   const products=await get('products?select=id,sku,name,description,price,compare_at_price,main_image_url,audience,fabric,design,category_id&is_published=eq.true&order=created_at.desc');
@@ -143,6 +143,7 @@ function renderCart(){
  $('cartTotal').textContent=money(cart.reduce((sum,x)=>sum+Number(x.product.price||0)*x.qty,0));
  box.querySelectorAll('.remove').forEach(b=>b.addEventListener('click',()=>{cart.splice(Number(b.dataset.index),1);updateCartCount();renderCart()}));
 }
+$('refreshProducts').addEventListener('click',()=>load());
 $('search').addEventListener('input',render);
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('closeDetails').addEventListener('click',()=>$('details').close());
@@ -167,6 +168,8 @@ $('checkout').addEventListener('click',async()=>{
 });
 trackEvent('page_view');
 load();
+let productsRefreshTimer=setInterval(()=>{if(document.visibilityState==='visible'&&!$('details').open&&!$('cartDialog').open)load()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
 </script>
 </body>
 </html>
