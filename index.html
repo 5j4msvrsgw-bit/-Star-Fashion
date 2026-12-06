@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>ستار فاشون | ملابس رجالي وترينجات ومحير في العتبة</title>
+  <title>ستار فاشون | أزياء رجالي في العتبة</title>
 
   <link rel="canonical"
   href="https://5j4msvrsgw-bit.github.io/-Star-Fashion/">
@@ -13,7 +13,7 @@
   content="index, follow, max-image-preview:large">
 
   <meta name="description"
-  content="ستار فاشون للملابس الرجالي والترينجات والمحير. بيع جملة وقطاعي من القطعة في مول صيدناوي، العتبة، الدور الثاني، مكتب 25. تواصل معنا لمعرفة الموديلات والمقاسات.">
+  content="ستار فاشون للأزياء الرجالي. اكتشف السوت والشروال والترينجات والهودي في مول صيدناوي، العتبة.">
 
   <meta name="theme-color" content="#080808">
 
@@ -22,10 +22,10 @@
   <meta property="og:site_name" content="Star Fashion">
 
   <meta property="og:title"
-  content="ستار فاشون | ملابس رجالي وترينجات ومحير">
+  content="ستار فاشون | أزياء رجالي">
 
   <meta property="og:description"
-  content="ملابس رجالي وترينجات ومحير. بيع جملة وقطاعي من القطعة في مول صيدناوي، العتبة.">
+  content="أزياء رجالي متنوعة من Star Fashion في مول صيدناوي، العتبة.">
 
   <meta property="og:url"
   content="https://5j4msvrsgw-bit.github.io/-Star-Fashion/">
@@ -37,10 +37,10 @@
   {
     "@context": "https://schema.org",
     "@type": "ClothingStore",
-    "name": "ستار فاشون للملابس الرجالي",
+    "name": "ستار فاشون للأزياء الرجالي",
     "alternateName": "Star Fashion",
     "url": "https://5j4msvrsgw-bit.github.io/-Star-Fashion/",
-    "description": "مكتب متخصص في بيع الملابس الرجالي والترينجات والمحير، جملة وقطاعي من القطعة.",
+    "description": "متجر أزياء رجالي يقدم السوت والشروال والترينجات والهودي.",
     "telephone": "+201015804519",
     "address": {
       "@type": "PostalAddress",
@@ -59,512 +59,68 @@
   </script>
 
   <style>
-    :root {
-      --black: #080808;
-      --black-2: #111111;
-      --white: #ffffff;
-      --gray: #a8a8a8;
-      --orange: #f05a20;
-      --border: rgba(255,255,255,0.10);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Tahoma,
-        Arial,
-        sans-serif;
-      background: var(--black);
-      color: var(--white);
-      line-height: 1.8;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      width: 100%;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(8,8,8,0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      width: min(1100px, calc(100% - 32px));
-      margin: auto;
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      white-space: nowrap;
-    }
-
-    .brand span {
-      color: var(--orange);
-    }
-
-    .header-slogan {
-      color: var(--gray);
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    main {
-      width: min(1100px, calc(100% - 32px));
-      margin: auto;
-    }
-
-    .hero {
-      padding: 24px 0 0;
-    }
-
-    .hero-image {
-      position: relative;
-      overflow: hidden;
-      border-radius: 24px;
-      background: #151515;
-    }
-
-    .hero-image img {
-      width: 100%;
-      height: auto;
-      max-height: 650px;
-      object-fit: cover;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(
-          to top,
-          rgba(0,0,0,0.78),
-          rgba(0,0,0,0.04) 65%
-        );
-    }
-
-    .hero-content {
-      position: absolute;
-      right: 28px;
-      bottom: 28px;
-      left: 28px;
-      max-width: 620px;
-    }
-
-    .hero-content h1 {
-      font-size: clamp(42px, 8vw, 82px);
-      line-height: 1.1;
-      font-weight: 950;
-      letter-spacing: -2px;
-      margin-bottom: 16px;
-    }
-
-    .hero-content h1 span {
-      color: var(--orange);
-    }
-
-    .hero-content p {
-      color: #eeeeee;
-      font-size: 16px;
-      max-width: 550px;
-      margin-bottom: 22px;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      min-height: 48px;
-      padding: 0 20px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 800;
-      transition: transform 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-primary {
-      background: var(--orange);
-      color: white;
-    }
-
-    .btn-secondary {
-      background: white;
-      color: black;
-    }
-
-    .intro {
-      padding: 55px 0 30px;
-      text-align: center;
-    }
-
-    .intro h2 {
-      font-size: clamp(28px, 5vw, 44px);
-      font-weight: 900;
-      margin-bottom: 10px;
-    }
-
-    .intro h2 span {
-      color: var(--orange);
-    }
-
-    .intro p {
-      color: var(--gray);
-      max-width: 750px;
-      margin: auto;
-      font-size: 15px;
-    }
-
-    .second-image {
-      overflow: hidden;
-      border-radius: 24px;
-      background: #151515;
-      margin-top: 15px;
-    }
-
-    .second-image img {
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
-
-    .section-title {
-      text-align: center;
-      margin: 60px 0 22px;
-    }
-
-    .section-title h2 {
-      font-size: 28px;
-      font-weight: 900;
-    }
-
-    .section-title p {
-      color: var(--gray);
-      font-size: 14px;
-      margin-top: 5px;
-    }
-
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .social-card {
-      min-height: 88px;
-      background: var(--black-2);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 20px;
-      transition:
-        transform 0.2s ease,
-        border-color 0.2s ease;
-    }
-
-    .social-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(240,90,32,0.5);
-    }
-
-    .social-info {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .social-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--orange);
-      color: white;
-      font-size: 15px;
-      font-weight: 900;
-    }
-
-    .social-name {
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .social-handle {
-      display: block;
-      color: var(--gray);
-      font-size: 12px;
-      direction: ltr;
-      text-align: right;
-      margin-top: 2px;
-    }
-
-    .arrow {
-      color: var(--orange);
-      font-size: 20px;
-    }
-
-    .location-card {
-      margin-top: 14px;
-      background: linear-gradient(135deg, #151515, #0d0d0d);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .location-content h3 {
-      font-size: 18px;
-      margin-bottom: 5px;
-    }
-
-    .location-content p {
-      color: var(--gray);
-      font-size: 14px;
-    }
-
-    .location-button {
-      flex-shrink: 0;
-      background: white;
-      color: black;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    /* معلومات النشاط */
-    .business-info {
-      padding: 45px 0 20px;
-      text-align: center;
-    }
-
-    .business-info h2 {
-      font-size: clamp(25px, 5vw, 38px);
-      margin-bottom: 15px;
-      font-weight: 900;
-    }
-
-    .business-info h2 span {
-      color: var(--orange);
-    }
-
-    .business-info p {
-      color: #c4c4c4;
-      max-width: 800px;
-      margin: 0 auto 15px;
-      font-size: 15px;
-    }
-
-    .business-points {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .business-point {
-      background: var(--black-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 12px;
-      font-weight: 800;
-    }
-
-    .business-point span {
-      display: block;
-      color: var(--orange);
-      font-size: 14px;
-      margin-bottom: 5px;
-    }
-
-    /* الأسئلة الشائعة */
-    .faq {
-      margin-top: 55px;
-    }
-
-    .faq-item {
-      background: var(--black-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 12px;
-    }
-
-    .faq-item h3 {
-      font-size: 16px;
-      margin-bottom: 8px;
-      color: white;
-    }
-
-    .faq-item p {
-      color: var(--gray);
-      font-size: 14px;
-    }
-
-    footer {
-      width: min(1100px, calc(100% - 32px));
-      margin: 70px auto 0;
-      padding: 25px 0 35px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-      color: #777;
-      font-size: 12px;
-    }
-
-    footer strong {
-      color: white;
-    }
-
-    @media (max-width: 650px) {
-      .header-inner {
-        min-height: 60px;
-      }
-
-      .brand {
-        font-size: 18px;
-      }
-
-      .header-slogan {
-        font-size: 11px;
-      }
-
-      main {
-        width: min(100% - 20px, 1100px);
-      }
-
-      .hero {
-        padding-top: 10px;
-      }
-
-      .hero-image {
-        border-radius: 18px;
-      }
-
-      .hero-content {
-        right: 18px;
-        bottom: 18px;
-        left: 18px;
-      }
-
-      .hero-content h1 {
-        font-size: 48px;
-        letter-spacing: -1.5px;
-      }
-
-      .hero-content p {
-        font-size: 13px;
-        line-height: 1.6;
-        margin-bottom: 15px;
-      }
-
-      .buttons {
-        width: 100%;
-      }
-
-      .btn {
-        flex: 1;
-        min-width: 130px;
-        padding: 0 14px;
-        font-size: 13px;
-      }
-
-      .intro {
-        padding: 42px 0 22px;
-      }
-
-      .intro h2 {
-        font-size: 29px;
-      }
-
-      .intro p {
-        font-size: 13px;
-        line-height: 1.8;
-      }
-
-      .second-image {
-        border-radius: 18px;
-      }
-
-      .section-title {
-        margin-top: 45px;
-      }
-
-      .social-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .social-card {
-        min-height: 76px;
-      }
-
-      .location-card {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .location-button {
-        width: 100%;
-      }
-
-      .business-points {
-        grid-template-columns: 1fr;
-      }
-
-      .business-info p {
-        font-size: 13px;
-      }
-    }
-  </style>
+:root{--bg:#080808;--panel:#111;--line:rgba(255,255,255,.11);--muted:#a7a7a7;--orange:#f05a20}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%}
+header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.header-inner,main,footer{width:min(1120px,calc(100% - 36px));margin:auto}
+.header-inner{height:70px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:22px;font-weight:950;letter-spacing:1.4px}.brand span{color:var(--orange)}
+.header-slogan{font-size:13px;color:#bbb;font-weight:700}
+.hero{padding:18px 0 0}
+.hero-image{height:min(690px,78vh);min-height:470px;position:relative;overflow:hidden;border-radius:24px;background:#17110e}
+.hero-image>img{height:100%;object-fit:cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.18) 30%,rgba(0,0,0,.82)),linear-gradient(0deg,rgba(0,0,0,.55),transparent 60%)}
+.hero-content{position:absolute;right:clamp(22px,6vw,76px);top:50%;transform:translateY(-50%);max-width:570px}
+.eyebrow{color:#ff8b60;font-size:13px;font-weight:900;letter-spacing:2px;margin-bottom:16px}
+.hero-content h1{font-size:clamp(48px,8vw,88px);line-height:1.02;font-weight:950;letter-spacing:-2px;margin-bottom:20px}
+.hero-content h1 span{color:var(--orange)}
+.hero-content p{color:#e4e4e4;font-size:clamp(15px,2vw,18px);max-width:430px;margin-bottom:28px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:52px;padding:0 27px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;transition:.2s}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:var(--orange);color:#fff}.btn-secondary{border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.28);color:#fff}
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:22px 0 0}
+.trust-item{background:#101010;text-align:center;padding:19px 10px;font-size:14px;font-weight:800}
+.trust-item strong{display:block;color:var(--orange);font-size:12px;margin-bottom:3px}
+.section-head{text-align:center;margin:76px 0 28px}
+.section-head .eyebrow{margin-bottom:8px}
+.section-head h2{font-size:clamp(28px,5vw,42px);font-weight:950;line-height:1.2}
+.section-head p{color:var(--muted);font-size:15px;margin-top:10px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.category{background:linear-gradient(145deg,#171717,#0e0e0e);border:1px solid var(--line);border-radius:18px;padding:25px 18px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.category:hover{border-color:rgba(240,90,32,.65);transform:translateY(-4px)}
+.category small{color:var(--orange);font-weight:900;font-size:12px}
+.category strong{font-size:23px;font-weight:900}
+.category span{color:#aaa;font-size:13px}
+.editorial{position:relative;margin-top:76px;border-radius:22px;overflow:hidden;min-height:280px;background:#17110e}
+.editorial img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.editorial:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,.88))}
+.editorial-content{position:relative;z-index:1;padding:48px;max-width:520px}
+.editorial-content h2{font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:950;margin-bottom:12px}
+.editorial-content h2 span{color:var(--orange)}
+.editorial-content p{color:#ddd;margin-bottom:20px}
+.contact{margin:75px 0 0;padding:30px;border:1px solid var(--line);border-radius:20px;background:#101010;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.contact h2{font-size:25px;font-weight:900}.contact p{color:var(--muted);font-size:14px;margin-top:5px}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+footer{margin-top:70px;padding:25px 0 35px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center;color:#888;font-size:12px}
+footer strong{color:#fff;letter-spacing:1px}
+@media(max-width:700px){
+.header-inner,main,footer{width:calc(100% - 24px)}.header-inner{height:60px}.brand{font-size:19px}.header-slogan{font-size:11px}
+.hero{padding-top:10px}.hero-image{height:570px;min-height:0;border-radius:18px}.hero-overlay{background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.1) 78%)}
+.hero-content{right:20px;left:20px;top:auto;bottom:24px;transform:none}.hero-content h1{font-size:54px}.hero-content p{font-size:14px;margin-bottom:20px}
+.btn{flex:1;min-width:135px;padding:0 14px;font-size:14px}
+.trust-strip{grid-template-columns:1fr 1fr}.trust-item:last-child{grid-column:1/-1}
+.section-head{margin:56px 0 22px}.section-head p{font-size:13px}
+.categories{grid-template-columns:1fr 1fr;gap:10px}.category{min-height:135px;padding:18px 15px}.category strong{font-size:21px}
+.editorial{margin-top:55px;min-height:300px}.editorial-content{padding:30px 22px}.editorial:after{background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.12))}
+.contact{margin-top:55px;padding:24px;display:block}.contact-actions{margin-top:18px}
+footer{margin-top:50px;display:block;text-align:center}footer span{display:block;margin-top:8px}
+}
+</style>
 </head>
 
 <body>
@@ -583,342 +139,58 @@
   </header>
 
   <main>
-
-    <!-- HERO -->
     <section class="hero">
       <div class="hero-image">
-
-        <img
-          src="./%20%20%20%20%20%20%20%20IMG_0920.jpeg.JPG"
-          alt="ستار فاشون للملابس الرجالي والترينجات في العتبة"
-          fetchpriority="high"
-        >
-
+        <img src="./%20%20%20%20%20%20%20%20IMG_0920.jpeg.JPG" alt="تشكيلة ستار فاشون للملابس الرجالي" fetchpriority="high">
         <div class="hero-overlay"></div>
-
         <div class="hero-content">
-          <h1>
-            خليك <span>Star.</span>
-          </h1>
-
-          <p>
-            اكتشف اختيارات Star Fashion الجديدة،
-            وشوف الموديلات وتواصل معانا مباشرة.
-          </p>
-
+          <div class="eyebrow">STYLE THAT MAKES YOU STAR</div>
+          <h1>خليك <span>Star.</span></h1>
+          <p>اختار ستايلك. اكتشف أحدث الموديلات الرجالي من Star Fashion.</p>
           <div class="buttons">
-
-            <a
-              class="btn btn-primary"
-              href="./products.html"
-            >
-              تسوق المنتجات
-            </a>
-
-            <a
-              class="btn btn-primary"
-              href="https://t.me/STARFASHI6542"
-              target="_blank"
-              rel="noopener"
-            >
-              Telegram
-            </a>
-
-            <a
-              class="btn btn-secondary"
-              href="https://wa.me/201015804519"
-              target="_blank"
-              rel="noopener"
-            >
-              WhatsApp
-            </a>
-
+            <a class="btn btn-primary" href="./products.html">تسوق المنتجات</a>
+            <a class="btn btn-secondary" href="https://wa.me/201015804519" target="_blank" rel="noopener">تواصل معنا</a>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- INTRO -->
-    <section class="intro">
-      <h2>
-        <span>Star</span> Fashion
-      </h2>
-
-      <p>
-        ستار فاشون مكتب متخصص في بيع الملابس الرجالي
-        والترينجات والمحير، ويوفر اختيارات متنوعة
-        للتجار والمستهلكين.
-      </p>
-    </section>
-
-    <!-- SEARCH ENGINE BUSINESS INFORMATION -->
-    <section class="business-info">
-
-      <h2>
-        ملابس رجالي وترينجات في <span>العتبة</span>
-      </h2>
-
-      <p>
-        ستار فاشون للملابس الرجالي مكتب متخصص في
-        بيع الملابس الرجالي والترينجات وملابس المحير.
-        نوفر البيع جملة وقطاعي من القطعة، بما يناسب
-        تجار الملابس وأصحاب المحلات والمستهلكين.
-      </p>
-
-      <p>
-        يمكن التواصل مع ستار فاشون للاستفسار عن
-        الموديلات المتاحة والألوان والمقاسات والأسعار
-        وطلبات الحجز.
-      </p>
-
-      <div class="business-points">
-
-        <div class="business-point">
-          <span>القسم الأول</span>
-          ملابس رجالي
-        </div>
-
-        <div class="business-point">
-          <span>القسم الثاني</span>
-          ترينجات رجالي
-        </div>
-
-        <div class="business-point">
-          <span>القسم الثالث</span>
-          ملابس محير
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- SECOND IMAGE -->
-    <section class="second-image">
-
-      <img
-        src="./%20%20%20%20%20%20%20%20IMG_0921.jpeg.JPG"
-        alt="تشكيلات الملابس الرجالي والترينجات من ستار فاشون"
-        loading="lazy"
-      >
-
-    </section>
-
-    <!-- FAQ -->
-    <section class="faq">
-
-      <div class="section-title">
-        <h2>أسئلة شائعة</h2>
-        <p>معلومات عن البيع والتواصل وزيارة المكتب</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>أين يقع مكتب ستار فاشون؟</h3>
-        <p>
-          يقع مكتب ستار فاشون في مول صيدناوي بالعتبة،
-          الدور الثاني، مكتب رقم 25.
-        </p>
-      </div>
-
-      <div class="faq-item">
-        <h3>هل يوجد بيع جملة وقطاعي؟</h3>
-        <p>
-          نعم، يوفر ستار فاشون البيع جملة وقطاعي
-          من القطعة.
-        </p>
-      </div>
-
-      <div class="faq-item">
-        <h3>ما أنواع الملابس المتوفرة؟</h3>
-        <p>
-          يتخصص المكتب في الملابس الرجالي والترينجات
-          وملابس المحير.
-        </p>
-      </div>
-
-      <div class="faq-item">
-        <h3>كيف يمكن معرفة الموديلات والأسعار؟</h3>
-        <p>
-          يمكن التواصل مع المكتب عبر واتساب أو متابعة
-          قناة تليجرام لمعرفة الموديلات والمقاسات
-          والألوان والأسعار المتاحة.
-        </p>
-      </div>
-
-      <div class="faq-item">
-        <h3>كيف أتواصل مع ستار فاشون؟</h3>
-        <p>
-          يمكنك التواصل عبر واتساب على الرقم
-          01015804519 أو من خلال قنوات التواصل الرسمية.
-        </p>
-      </div>
-
-    </section>
-
-    <!-- SOCIAL LINKS -->
+    <div class="trust-strip">
+      <div class="trust-item"><strong>STAR FASHION</strong>اختيارات رجالي مميزة</div>
+      <div class="trust-item"><strong>FROM ONE PIECE</strong>بيع من قطعة واحدة</div>
+      <div class="trust-item"><strong>EL ATABA</strong>مول صيدناوي · مكتب 25</div>
+    </div>
     <section>
-
-      <div class="section-title">
-        <h2>تواصل معانا</h2>
-        <p>اختار الطريقة المناسبة ليك</p>
+      <div class="section-head">
+        <div class="eyebrow">DISCOVER YOUR STYLE</div>
+        <h2>اختار <span style="color:var(--orange)">ستايلك</span></h2>
+        <p>كل اللي محتاجه لإطلالة رجالي مختلفة في مكان واحد.</p>
       </div>
-
-      <div class="social-grid">
-
-        <!-- Telegram -->
-        <a
-          class="social-card"
-          href="https://t.me/STARFASHI6542"
-          target="_blank"
-          rel="noopener"
-        >
-
-          <div class="social-info">
-            <div class="social-icon">TG</div>
-
-            <div>
-              <div class="social-name">Telegram</div>
-              <span class="social-handle">
-                @STARFASHI6542
-              </span>
-            </div>
-          </div>
-
-          <div class="arrow">←</div>
-        </a>
-
-        <!-- WhatsApp -->
-        <a
-          class="social-card"
-          href="https://wa.me/201015804519"
-          target="_blank"
-          rel="noopener"
-        >
-
-          <div class="social-info">
-            <div class="social-icon">WA</div>
-
-            <div>
-              <div class="social-name">WhatsApp</div>
-              <span class="social-handle">
-                01015804519
-              </span>
-            </div>
-          </div>
-
-          <div class="arrow">←</div>
-        </a>
-
-        <!-- TikTok -->
-        <a
-          class="social-card"
-          href="https://www.tiktok.com/@ahmed_abaza010"
-          target="_blank"
-          rel="noopener"
-        >
-
-          <div class="social-info">
-            <div class="social-icon">TT</div>
-
-            <div>
-              <div class="social-name">TikTok</div>
-              <span class="social-handle">
-                @ahmed_abaza010
-              </span>
-            </div>
-          </div>
-
-          <div class="arrow">←</div>
-        </a>
-
-        <!-- Facebook -->
-        <a
-          class="social-card"
-          href="https://www.facebook.com/share/1D2sK4tKBd/?mibextid=wwXIfr"
-          target="_blank"
-          rel="noopener"
-        >
-
-          <div class="social-info">
-            <div class="social-icon">f</div>
-
-            <div>
-              <div class="social-name">Facebook</div>
-              <span class="social-handle">
-                Star Fashion
-              </span>
-            </div>
-          </div>
-
-          <div class="arrow">←</div>
-        </a>
-
+      <div class="categories">
+        <a class="category" href="./products.html"><small>01 / COLLECTION</small><strong>سوت</strong><span>اكتشف المجموعة ←</span></a>
+        <a class="category" href="./products.html"><small>02 / COLLECTION</small><strong>شروال</strong><span>اكتشف المجموعة ←</span></a>
+        <a class="category" href="./products.html"><small>03 / COLLECTION</small><strong>ترينج</strong><span>اكتشف المجموعة ←</span></a>
+        <a class="category" href="./products.html"><small>04 / COLLECTION</small><strong>هودي</strong><span>اكتشف المجموعة ←</span></a>
       </div>
     </section>
-
-    <!-- LOCATION -->
-    <section>
-
-      <div class="section-title">
-        <h2>زورنا</h2>
-        <p>Star Fashion — مول صيدناوي العتبة</p>
-      </div>
-
-      <div class="location-card">
-
-        <div class="location-content">
-          <h3>Star Fashion</h3>
-
-          <p>
-            مول صيدناوي العتبة
-            — الدور الثاني
-            — مكتب 25
-          </p>
-
-          <p>
-            واتساب: 01015804519
-          </p>
-        </div>
-
-        <a
-          class="location-button"
-          href="https://share.google/VpkhCOX70dayW75qu"
-          target="_blank"
-          rel="noopener"
-        >
-          فتح الموقع على Google Maps
-        </a>
-
+    <section class="editorial">
+      <img src="./%20%20%20%20%20%20%20%20IMG_0921.jpeg.JPG" alt="من تشكيلات Star Fashion" loading="lazy">
+      <div class="editorial-content">
+        <div class="eyebrow">YOUR STYLE. YOUR STAR.</div>
+        <h2>مش مجرد لبس...<br><span>دي هويتك.</span></h2>
+        <p>اختار القطعة اللي شبهك وخليك دايمًا Star.</p>
+        <a class="btn btn-primary" href="./products.html">شوف المنتجات</a>
       </div>
     </section>
-
+    <section class="contact">
+      <div><h2>جاهز تختار؟</h2><p>تصفح المنتجات أو كلمنا مباشرة للاستفسار عن الموديلات والمقاسات.</p></div>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="./products.html">تسوق الآن</a>
+        <a class="btn btn-secondary" href="https://t.me/STARFASHI6542" target="_blank" rel="noopener">قناة Telegram</a>
+      </div>
+    </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer>
-
-    <strong>STAR FASHION</strong>
-
-    <br>
-
-    ملابس رجالي وترينجات ومحير
-
-    <br>
-
-    بيع جملة وقطاعي من القطعة
-
-    <br>
-
-    مول صيدناوي العتبة — الدور الثاني — مكتب 25
-
-    <br><br>
-
-    خليك Star.
-
-    <br><br>
-
-    © 2026 Star Fashion. All Rights Reserved.
-
-  </footer>
+  <footer><strong>STAR FASHION</strong><span>مول صيدناوي · العتبة · الدور الثاني · مكتب 25</span><span>© 2026 STAR FASHION</span></footer>
 
 </body>
 </html>
