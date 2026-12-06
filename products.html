@@ -159,8 +159,22 @@ $('refreshProducts').addEventListener('click',()=>load());
 $('search').addEventListener('input',render);
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('closeDetails').addEventListener('click',()=>$('details').close());
-$('prevImage').addEventListener('click',()=>{const n=selectedProduct.gallery.length;if(n){selectedImage=(selectedImage+n-1)%n;renderGallery()}});
-$('nextImage').addEventListener('click',()=>{const n=selectedProduct.gallery.length;if(n){selectedImage=(selectedImage+1)%n;renderGallery()}});
+function moveDetailImage(step){
+ const imgs=selectedProduct?.currentGallery||[];const n=imgs.length;if(n<2)return;
+ selectedImage=(selectedImage+step+n)%n;renderGallery();
+}
+$('prevImage').addEventListener('click',()=>moveDetailImage(-1));
+$('nextImage').addEventListener('click',()=>moveDetailImage(1));
+let detailTouchStart=null;
+$('details').querySelector('.gallery-main').addEventListener('touchstart',e=>{
+ if(e.touches.length===1)detailTouchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+$('details').querySelector('.gallery-main').addEventListener('touchend',e=>{
+ if(!detailTouchStart)return;
+ const t=e.changedTouches[0],dx=t.clientX-detailTouchStart.x,dy=t.clientY-detailTouchStart.y;
+ if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2)moveDetailImage(dx<0?1:-1);
+ detailTouchStart=null;
+},{passive:true});
 $('addToCart').addEventListener('click',addToCart);
 $('openCart').addEventListener('click',()=>{renderCart();$('cartDialog').showModal()});
 $('closeCart').addEventListener('click',()=>$('cartDialog').close());
