@@ -35,7 +35,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
 .modal-top{display:flex;justify-content:space-between;align-items:center;padding:13px 17px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#111;z-index:2}.modal-top strong{font-size:13px}.x{border:1px solid #444;background:#222;color:white;width:34px;height:34px;border-radius:50%;font-size:20px}
 .detail-layout{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;padding:18px}
 .gallery-main{position:relative;background:#202020;border-radius:14px;overflow:hidden;aspect-ratio:4/4.5}.gallery-main img{width:100%;height:100%;object-fit:contain;display:block}.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#0009;color:white;font-size:22px}.gallery-arrow.prev{right:10px}.gallery-arrow.next{left:10px}
-.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 1px}.thumb{flex:0 0 66px;height:76px;border:1px solid #444;border-radius:9px;padding:0;overflow:hidden;background:#222}.thumb.active{border:2px solid var(--orange)}.thumb img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 1px}.thumb{flex:0 0 66px;height:76px;border:1px solid #444;border-radius:9px;padding:0;overflow:hidden;background:#222}.thumb.active{border:2px solid var(--orange)}.thumb img{width:100%;height:100%;object-fit:cover}.thumb.chosen{box-shadow:inset 0 0 0 2px var(--orange)}.thumb{position:relative}.thumb-check{position:absolute;top:4px;right:4px;background:var(--orange);color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:13px;font-weight:900}
 .details h2{font-size:24px;line-height:1.3;margin:3px 0 5px}.detail-meta{color:var(--muted);font-size:12px}.detail-price{display:flex;align-items:center;gap:10px;margin:15px 0;padding-bottom:14px;border-bottom:1px solid var(--line)}.detail-price .now{font-size:25px}
 .option-title{font-size:13px;font-weight:850;margin:14px 0 8px}.options{display:flex;flex-wrap:wrap;gap:8px}.option{background:#1c1c1c;border:1px solid #444;color:#eee;border-radius:9px;padding:7px 12px;font-size:12px}.option.selected{border-color:var(--orange);background:#352016;color:#fff}
 .qty-row{display:flex;align-items:center;gap:12px;margin-top:16px}.qty-control{display:flex;align-items:center;border:1px solid #444;border-radius:10px;overflow:hidden}.qty-control button{width:34px;height:35px;background:#222;color:white;border:0;font-size:18px}.qty-control span{min-width:35px;text-align:center;font-size:14px}
@@ -57,7 +57,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
 </main>
 <footer>STAR FASHION · مول صيدناوي العتبة · الدور الثاني · مكتب 25</footer>
 
-<dialog id="details"><div class="modal-top"><strong>تفاصيل المنتج</strong><button class="x" id="closeDetails" aria-label="إغلاق">×</button></div><div class="detail-layout"><div><div class="gallery-main"><img id="dImage" alt=""><button class="gallery-arrow prev" id="prevImage" aria-label="الصورة السابقة">›</button><button class="gallery-arrow next" id="nextImage" aria-label="الصورة التالية">‹</button></div><div class="thumbs" id="thumbs"></div></div><div class="details"><h2 id="dName"></h2><div id="dSku" class="detail-meta"></div><p id="dDesc" class="detail-meta"></p><div id="dPrice" class="detail-price"></div><div class="option-title">اختار الصورة اللي تمثل اللون المطلوب</div><div class="detail-meta" style="margin:-3px 0 8px">اضغط على أي صورة لتحديدها، والصورة المختارة هتتحفظ مع طلبك</div><div class="option-title">حدد الكمية لكل مقاس (تقدر تختار أكتر من مقاس)</div><div id="dSizes" class="size-list"></div><button class="add" id="addToCart">أضف الاختيارات إلى السلة</button><div class="detail-note">اختار كمية كل مقاس، وبعدها أضف المنتج للسلة. تقدر ترجع تختار موديلات تانية قبل إرسال الطلب.</div></div></div></dialog>
+<dialog id="details"><div class="modal-top"><strong>تفاصيل المنتج</strong><button class="x" id="closeDetails" aria-label="إغلاق">×</button></div><div class="detail-layout"><div><div class="gallery-main"><img id="dImage" alt=""><button class="gallery-arrow prev" id="prevImage" aria-label="الصورة السابقة">›</button><button class="gallery-arrow next" id="nextImage" aria-label="الصورة التالية">‹</button></div><div class="thumbs" id="thumbs"></div></div><div class="details"><h2 id="dName"></h2><div id="dSku" class="detail-meta"></div><p id="dDesc" class="detail-meta"></p><div id="dPrice" class="detail-price"></div><div class="option-title">اختار كل الصور / الألوان اللي عايزها</div><div class="detail-meta" style="margin:-3px 0 8px">اضغط على الصور لتحديد أكثر من اختيار. بعد كده وزّع المقاسات والكميات لكل صورة لوحدها.</div><div class="option-title">المقاسات والكميات للصورة المحددة</div><div id="imageSizeTabs" class="options"></div><div id="dSizes" class="size-list"></div><button class="add" id="addToCart">أضف الاختيارات إلى السلة</button><div class="detail-note">اختار كمية كل مقاس، وبعدها أضف المنتج للسلة. تقدر ترجع تختار موديلات تانية قبل إرسال الطلب.</div></div></div></dialog>
 
 <dialog id="cartDialog"><div class="modal-top"><strong>سلة مشترياتك</strong><button class="x" id="closeCart" aria-label="إغلاق">×</button></div><div class="cart-content"><div id="cartItems"></div><div class="cart-total"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div><form id="customerForm" class="customer-form"><label>الاسم بالكامل *<input id="customerName" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك بالكامل" required maxlength="100"></label><label>رقم الموبايل *<input id="customerPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required pattern="[0-9+() -]{10,20}" maxlength="20"></label><label>العنوان بالتفصيل *<textarea id="customerAddress" name="address" autocomplete="street-address" placeholder="المحافظة، المنطقة، الشارع، رقم العقار..." required maxlength="500"></textarea></label><label>ملاحظات إضافية (اختياري)<textarea id="customerNotes" name="notes" placeholder="أي تفاصيل تساعدنا في تجهيز طلبك" maxlength="500"></textarea></label><p class="customer-hint">بياناتك هتتضاف لرسالة الطلب على واتساب.</p></form><button id="checkout" class="checkout">تأكيد وإرسال الطلب عبر واتساب</button></div></dialog><div id="toast" class="toast" role="status"></div>
 
@@ -66,7 +66,7 @@ const SUPABASE_URL='https://kqhqjxvtxemleuujfesf.supabase.co';
 const SUPABASE_KEY='sb_publishable_f4rVq8Q9oGqaaCWac1dmQA_SmeVwPsi';
 const headers={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY};
 const $=id=>document.getElementById(id);
-let allProducts=[],activeFilter='رجالي',selectedProduct=null,selectedImage=0,selectedColor='',sizeQuantities={},cart=[];
+let allProducts=[],activeFilter='رجالي',selectedProduct=null,selectedImage=0,selectedImageIndices=[0],sizeQuantitiesByImage={},selectedColor='',sizeQuantities={},cart=[];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n||0))+' جنيه';
 
@@ -111,13 +111,18 @@ function turnCardImage(id,step){
 function showProduct(id){
  const p=allProducts.find(x=>x.id===id);if(!p)return;trackEvent('product_view',p.id);selectedProduct=p;selectedImage=0;sizeQuantities={};
  selectedColor='';
- const sizes=getAvailableSizes();sizes.forEach(s=>sizeQuantities[s]=0);
+ const sizes=getAvailableSizes();selectedImageIndices=[0];sizeQuantitiesByImage={0:{}};sizes.forEach(s=>sizeQuantitiesByImage[0][s]=0);sizeQuantities=sizeQuantitiesByImage[0];
  $('dName').textContent=p.name;$('dSku').textContent='كود الموديل: '+(p.sku||'—');$('dDesc').textContent=[p.audience,p.fabric,p.design].filter(Boolean).join(' · ');
  $('dPrice').innerHTML='<span class="now">'+money(p.price)+'</span>'+(p.compare_at_price&&Number(p.compare_at_price)>Number(p.price)?'<span class="old">'+money(p.compare_at_price)+'</span>':'');
- renderGallery();renderSizeRows(sizes);$('details').showModal();
+ renderGallery();renderImageSizeTabs();renderSizeRows(sizes);$('details').showModal();
+}
+function renderImageSizeTabs(){
+ $('imageSizeTabs').innerHTML=selectedImageIndices.map(i=>'<button type="button" class="option '+(i===selectedImage?'selected':'')+'" data-image-tab="'+i+'">الصورة رقم '+(i+1)+'</button>').join('');
+ $('imageSizeTabs').querySelectorAll('[data-image-tab]').forEach(b=>b.addEventListener('click',()=>{selectedImage=Number(b.dataset.imageTab);renderGallery();renderImageSizeTabs();renderSizeRows(getAvailableSizes())}));
 }
 function renderSizeRows(sizes){
- $('dSizes').innerHTML=sizes.length?sizes.map((s,i)=>'<div class="size-line"><strong>'+esc(s)+'</strong><div class="qty-control"><button type="button" data-size="'+esc(s)+'" data-step="-1">−</button><span id="sizeQty'+i+'">0</span><button type="button" data-size="'+esc(s)+'" data-step="1">+</button></div></div>').join(''):'<div class="detail-meta">المقاسات غير مسجلة لهذا المنتج</div>';
+ sizeQuantities=sizeQuantitiesByImage[selectedImage]||(sizeQuantitiesByImage[selectedImage]={});
+ $('dSizes').innerHTML=sizes.length?sizes.map((s,i)=>'<div class="size-line"><strong>'+esc(s)+'</strong><div class="qty-control"><button type="button" data-size="'+esc(s)+'" data-step="-1">−</button><span id="sizeQty'+i+'">'+(sizeQuantities[s]||0)+'</span><button type="button" data-size="'+esc(s)+'" data-step="1">+</button></div></div>').join(''):'<div class="detail-meta">المقاسات غير مسجلة لهذا المنتج</div>';
  $('dSizes').querySelectorAll('button[data-size]').forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.size;sizeQuantities[s]=Math.max(0,Math.min(50,(sizeQuantities[s]||0)+Number(b.dataset.step)));$('sizeQty'+sizes.indexOf(s)).textContent=sizeQuantities[s]}));
 }
 function getAvailableSizes(){if(!selectedProduct)return [];return [...new Set(selectedProduct.variants.map(v=>v.size).filter(Boolean))]}
@@ -129,8 +134,8 @@ function renderGallery(){
  if(selectedImage>=imgs.length)selectedImage=0;
  const src=imgs[selectedImage]||'';
  $('dImage').src=src;$('dImage').style.display=src?'block':'none';
- $('thumbs').innerHTML=imgs.map((u,i)=>'<button type="button" class="thumb '+(i===selectedImage?'active':'')+'" data-index="'+i+'" aria-label="اختيار الصورة رقم '+(i+1)+'"><img src="'+esc(u)+'" alt="اختيار الصورة '+(i+1)+'"></button>').join('');
- $('thumbs').querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>{selectedImage=Number(b.dataset.index);renderGallery()}));
+ $('thumbs').innerHTML=imgs.map((u,i)=>'<button type="button" class="thumb '+(i===selectedImage?'active ':'')+(selectedImageIndices.includes(i)?'chosen':'')+'" data-index="'+i+'" aria-label="تحديد الصورة رقم '+(i+1)+'"><img src="'+esc(u)+'" alt="الصورة '+(i+1)+'">'+(selectedImageIndices.includes(i)?'<span class="thumb-check">✓</span>':'')+'</button>').join('');
+ $('thumbs').querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.index);selectedImage=i;if(selectedImageIndices.includes(i)){if(selectedImageIndices.length>1)selectedImageIndices=selectedImageIndices.filter(x=>x!==i);else showToast('لازم تسيب صورة واحدة مختارة على الأقل')}else{selectedImageIndices.push(i);if(!sizeQuantitiesByImage[i])sizeQuantitiesByImage[i]={};getAvailableSizes().forEach(s=>{if(sizeQuantitiesByImage[i][s]===undefined)sizeQuantitiesByImage[i][s]=0})}renderGallery();renderImageSizeTabs();renderSizeRows(getAvailableSizes())}));
  $('prevImage').style.display=imgs.length>1?'block':'none';$('nextImage').style.display=imgs.length>1?'block':'none';
 }
 function renderOptions(id,items,selected,type){
@@ -142,10 +147,26 @@ function showToast(message){const t=$('toast');t.textContent=message;t.classList
 function getSelectedColorImage(){const imgs=selectedProduct?.currentGallery||[];return imgs[selectedImage]||imgs[0]||selectedProduct?.main_image_url||''}
 function addToCart(){
  if(!selectedProduct)return;
- const chosen=Object.entries(sizeQuantities).filter(([s,q])=>q>0);
- if(!chosen.length){showToast('حدد كمية لمقاس واحد على الأقل');return}
- let added=0;for(const [size,qty] of chosen){const variant=selectedProduct.variants.find(v=>v.size===size);if(!variant){showToast('المقاس '+size+' غير متاح حاليًا');return}const imageUrl=getSelectedColorImage();const key=[selectedProduct.id,size,imageUrl].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,variant_id:variant.id,image_url:imageUrl,image_index:selectedImage+1,qty});added++}if(!added){showToast('لا توجد مقاسات متاحة لهذا اللون');return}
- trackEvent('add_to_cart',selectedProduct.id);updateCartCount();$('details').close();showToast('اتضافت اختياراتك للسلة. كمل تسوق باقي الموديلات');
+ let added=0,hasQuantity=false;
+ for(const imageIndex of selectedImageIndices){
+  const quantities=sizeQuantitiesByImage[imageIndex]||{};
+  const chosen=Object.entries(quantities).filter(([s,q])=>q>0);
+  if(!chosen.length)continue;
+  hasQuantity=true;
+  const imageUrl=(selectedProduct.currentGallery||[])[imageIndex]||'';
+  for(const [size,qty] of chosen){
+   const variant=selectedProduct.variants.find(v=>v.size===size);
+   if(!variant){showToast('المقاس '+size+' غير متاح حاليًا');return}
+   const key=[selectedProduct.id,size,imageUrl].join('|');
+   const existing=cart.find(x=>x.key===key);
+   if(existing)existing.qty+=qty;
+   else cart.push({key,product:selectedProduct,size,variant_id:variant.id,image_url:imageUrl,image_index:imageIndex+1,qty});
+   added++;
+  }
+ }
+ if(!hasQuantity){showToast('حدد كمية لكل صورة اخترتها على الأقل');return}
+ if(!added){showToast('حدد كمية لمقاس واحد على الأقل');return}
+ trackEvent('add_to_cart',selectedProduct.id);updateCartCount();$('details').close();showToast('اتضافت الصور والمقاسات المختارة للسلة');
 }
 function renderCart(){
  const box=$('cartItems');
