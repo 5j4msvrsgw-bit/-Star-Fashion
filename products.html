@@ -57,7 +57,7 @@ dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
 </main>
 <footer>STAR FASHION · مول صيدناوي العتبة · الدور الثاني · مكتب 25</footer>
 
-<dialog id="details"><div class="modal-top"><strong>تفاصيل المنتج</strong><button class="x" id="closeDetails" aria-label="إغلاق">×</button></div><div class="detail-layout"><div><div class="gallery-main"><img id="dImage" alt=""><button class="gallery-arrow prev" id="prevImage" aria-label="الصورة السابقة">›</button><button class="gallery-arrow next" id="nextImage" aria-label="الصورة التالية">‹</button></div><div class="thumbs" id="thumbs"></div></div><div class="details"><h2 id="dName"></h2><div id="dSku" class="detail-meta"></div><p id="dDesc" class="detail-meta"></p><div id="dPrice" class="detail-price"></div><div class="option-title">اختار اللون</div><div id="dColors" class="options"></div><div class="option-title">حدد الكمية لكل مقاس (تقدر تختار أكتر من مقاس)</div><div id="dSizes" class="size-list"></div><button class="add" id="addToCart">أضف الاختيارات إلى السلة</button><div class="detail-note">اختار كمية كل مقاس، وبعدها أضف المنتج للسلة. تقدر ترجع تختار موديلات تانية قبل إرسال الطلب.</div></div></div></dialog>
+<dialog id="details"><div class="modal-top"><strong>تفاصيل المنتج</strong><button class="x" id="closeDetails" aria-label="إغلاق">×</button></div><div class="detail-layout"><div><div class="gallery-main"><img id="dImage" alt=""><button class="gallery-arrow prev" id="prevImage" aria-label="الصورة السابقة">›</button><button class="gallery-arrow next" id="nextImage" aria-label="الصورة التالية">‹</button></div><div class="thumbs" id="thumbs"></div></div><div class="details"><h2 id="dName"></h2><div id="dSku" class="detail-meta"></div><p id="dDesc" class="detail-meta"></p><div id="dPrice" class="detail-price"></div><div class="option-title">اختار الصورة اللي تمثل اللون المطلوب</div><div class="detail-meta" style="margin:-3px 0 8px">اضغط على أي صورة لتحديدها، والصورة المختارة هتتحفظ مع طلبك</div><div class="option-title">حدد الكمية لكل مقاس (تقدر تختار أكتر من مقاس)</div><div id="dSizes" class="size-list"></div><button class="add" id="addToCart">أضف الاختيارات إلى السلة</button><div class="detail-note">اختار كمية كل مقاس، وبعدها أضف المنتج للسلة. تقدر ترجع تختار موديلات تانية قبل إرسال الطلب.</div></div></div></dialog>
 
 <dialog id="cartDialog"><div class="modal-top"><strong>سلة مشترياتك</strong><button class="x" id="closeCart" aria-label="إغلاق">×</button></div><div class="cart-content"><div id="cartItems"></div><div class="cart-total"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div><form id="customerForm" class="customer-form"><label>الاسم بالكامل *<input id="customerName" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك بالكامل" required maxlength="100"></label><label>رقم الموبايل *<input id="customerPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required pattern="[0-9+() -]{10,20}" maxlength="20"></label><label>العنوان بالتفصيل *<textarea id="customerAddress" name="address" autocomplete="street-address" placeholder="المحافظة، المنطقة، الشارع، رقم العقار..." required maxlength="500"></textarea></label><label>ملاحظات إضافية (اختياري)<textarea id="customerNotes" name="notes" placeholder="أي تفاصيل تساعدنا في تجهيز طلبك" maxlength="500"></textarea></label><p class="customer-hint">بياناتك هتتضاف لرسالة الطلب على واتساب.</p></form><button id="checkout" class="checkout">تأكيد وإرسال الطلب عبر واتساب</button></div></dialog><div id="toast" class="toast" role="status"></div>
 
@@ -110,23 +110,27 @@ function turnCardImage(id,step){
 }
 function showProduct(id){
  const p=allProducts.find(x=>x.id===id);if(!p)return;trackEvent('product_view',p.id);selectedProduct=p;selectedImage=0;sizeQuantities={};
- const colors=[...new Set(p.variants.map(v=>v.color).filter(c=>c&&c!=='غير محدد'))];selectedColor=colors[0]||'';
+ selectedColor='';
  const sizes=getAvailableSizes();sizes.forEach(s=>sizeQuantities[s]=0);
  $('dName').textContent=p.name;$('dSku').textContent='كود الموديل: '+(p.sku||'—');$('dDesc').textContent=[p.audience,p.fabric,p.design].filter(Boolean).join(' · ');
  $('dPrice').innerHTML='<span class="now">'+money(p.price)+'</span>'+(p.compare_at_price&&Number(p.compare_at_price)>Number(p.price)?'<span class="old">'+money(p.compare_at_price)+'</span>':'');
- renderGallery();renderSizeRows(sizes);renderOptions('dColors',colors,selectedColor,'color');$('details').showModal();
+ renderGallery();renderSizeRows(sizes);$('details').showModal();
 }
 function renderSizeRows(sizes){
  $('dSizes').innerHTML=sizes.length?sizes.map((s,i)=>'<div class="size-line"><strong>'+esc(s)+'</strong><div class="qty-control"><button type="button" data-size="'+esc(s)+'" data-step="-1">−</button><span id="sizeQty'+i+'">0</span><button type="button" data-size="'+esc(s)+'" data-step="1">+</button></div></div>').join(''):'<div class="detail-meta">المقاسات غير مسجلة لهذا المنتج</div>';
  $('dSizes').querySelectorAll('button[data-size]').forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.size;sizeQuantities[s]=Math.max(0,Math.min(50,(sizeQuantities[s]||0)+Number(b.dataset.step)));$('sizeQty'+sizes.indexOf(s)).textContent=sizeQuantities[s]}));
 }
-function getAvailableSizes(){if(!selectedProduct)return [];return [...new Set(selectedProduct.variants.filter(v=>!selectedColor||v.color===selectedColor||v.color==='غير محدد').map(v=>v.size).filter(Boolean))]}
+function getAvailableSizes(){if(!selectedProduct)return [];return [...new Set(selectedProduct.variants.map(v=>v.size).filter(Boolean))]}
 function renderGallery(){
- const all=selectedProduct?.productImages||[];const matching=selectedColor?all.filter(i=>i.color===selectedColor):[];const generic=all.filter(i=>!i.color);const chosen=matching.length?matching:generic;const base=selectedProduct?.main_image_url?[selectedProduct.main_image_url]:[];const imgs=[...chosen.map(i=>i.image_url),...base].filter((u,i,a)=>u&&a.indexOf(u)===i);selectedProduct.currentGallery=imgs;
- const src=imgs[selectedImage]||imgs[0]||'';
+ const all=selectedProduct?.productImages||[];
+ const base=selectedProduct?.main_image_url?[selectedProduct.main_image_url]:[];
+ const imgs=[...base,...all.map(i=>i.image_url)].filter((u,i,a)=>u&&a.indexOf(u)===i);
+ selectedProduct.currentGallery=imgs;
+ if(selectedImage>=imgs.length)selectedImage=0;
+ const src=imgs[selectedImage]||'';
  $('dImage').src=src;$('dImage').style.display=src?'block':'none';
- $('thumbs').innerHTML=imgs.length>1?imgs.map((u,i)=>'<button class="thumb '+(i===selectedImage?'active':'')+'" data-index="'+i+'"><img src="'+esc(u)+'" alt="صورة '+(i+1)+'"></button>').join(''):'';
- document.querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>{selectedImage=Number(b.dataset.index);renderGallery()}));
+ $('thumbs').innerHTML=imgs.map((u,i)=>'<button type="button" class="thumb '+(i===selectedImage?'active':'')+'" data-index="'+i+'" aria-label="اختيار الصورة رقم '+(i+1)+'"><img src="'+esc(u)+'" alt="اختيار الصورة '+(i+1)+'"></button>').join('');
+ $('thumbs').querySelectorAll('.thumb').forEach(b=>b.addEventListener('click',()=>{selectedImage=Number(b.dataset.index);renderGallery()}));
  $('prevImage').style.display=imgs.length>1?'block':'none';$('nextImage').style.display=imgs.length>1?'block':'none';
 }
 function renderOptions(id,items,selected,type){
@@ -135,19 +139,19 @@ function renderOptions(id,items,selected,type){
 }
 function updateCartCount(){$('cartCount').textContent=cart.reduce((n,x)=>n+x.qty,0)}
 function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function getSelectedColorImage(){if(!selectedProduct)return '';const imgs=selectedProduct.productImages||[];const matched=selectedColor?imgs.find(i=>i.color===selectedColor&&i.image_url):null;const generic=imgs.find(i=>!i.color&&i.image_url);return matched?.image_url||generic?.image_url||selectedProduct.main_image_url||selectedProduct.gallery?.[0]||''}
+function getSelectedColorImage(){const imgs=selectedProduct?.currentGallery||[];return imgs[selectedImage]||imgs[0]||selectedProduct?.main_image_url||''}
 function addToCart(){
  if(!selectedProduct)return;
  const chosen=Object.entries(sizeQuantities).filter(([s,q])=>q>0);
  if(!chosen.length){showToast('حدد كمية لمقاس واحد على الأقل');return}
- let added=0;for(const [size,qty] of chosen){const variant=selectedProduct.variants.find(v=>v.size===size&&(!selectedColor||v.color===selectedColor||v.color==='غير محدد'));if(!variant){showToast('المقاس '+size+' غير متاح باللون المختار');return}const key=[selectedProduct.id,size,variant.color||selectedColor].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,color:variant.color==='غير محدد'?'':(variant.color||selectedColor),variant_id:variant.id,image_url:getSelectedColorImage(),qty});added++}if(!added){showToast('لا توجد مقاسات متاحة لهذا اللون');return}
+ let added=0;for(const [size,qty] of chosen){const variant=selectedProduct.variants.find(v=>v.size===size);if(!variant){showToast('المقاس '+size+' غير متاح حاليًا');return}const imageUrl=getSelectedColorImage();const key=[selectedProduct.id,size,imageUrl].join('|');const existing=cart.find(x=>x.key===key);if(existing)existing.qty+=qty;else cart.push({key,product:selectedProduct,size,variant_id:variant.id,image_url:imageUrl,image_index:selectedImage+1,qty});added++}if(!added){showToast('لا توجد مقاسات متاحة لهذا اللون');return}
  trackEvent('add_to_cart',selectedProduct.id);updateCartCount();$('details').close();showToast('اتضافت اختياراتك للسلة. كمل تسوق باقي الموديلات');
 }
 function renderCart(){
  const box=$('cartItems');
  if(!cart.length){box.innerHTML='<div class="cart-empty">السلة فارغة حاليًا. اختار الموديلات اللي عجبتك.</div>';$('checkout').disabled=true;$('cartTotal').textContent=money(0);return}
  $('checkout').disabled=false;
- box.innerHTML=cart.map((x,i)=>'<div class="cart-row"><img src="'+esc(x.image_url||x.product.gallery[0]||'')+'" alt=""><div><strong>'+esc(x.product.name)+'</strong><small>كود: '+esc(x.product.sku||'—')+' · '+(x.size?'مقاس '+esc(x.size):'')+(x.color?' · '+esc(x.color):'')+' · كمية '+x.qty+'</small><small>'+money(Number(x.product.price)*x.qty)+'</small></div><button class="remove" data-index="'+i+'">حذف</button></div>').join('');
+ box.innerHTML=cart.map((x,i)=>'<div class="cart-row"><img src="'+esc(x.image_url||x.product.gallery[0]||'')+'" alt=""><div><strong>'+esc(x.product.name)+'</strong><small>كود: '+esc(x.product.sku||'—')+' · '+(x.size?'مقاس '+esc(x.size):'')+' · الصورة رقم '+(x.image_index||1)+' · كمية '+x.qty+'</small><small>'+money(Number(x.product.price)*x.qty)+'</small></div><button class="remove" data-index="'+i+'">حذف</button></div>').join('');
  $('cartTotal').textContent=money(cart.reduce((sum,x)=>sum+Number(x.product.price||0)*x.qty,0));
  box.querySelectorAll('.remove').forEach(b=>b.addEventListener('click',()=>{cart.splice(Number(b.dataset.index),1);updateCartCount();renderCart()}));
 }
@@ -184,7 +188,7 @@ $('checkout').addEventListener('click',async()=>{
  if(!form.reportValidity())return;
  const name=$('customerName').value.trim(),phone=$('customerPhone').value.trim(),address=$('customerAddress').value.trim(),notes=$('customerNotes').value.trim();
  if(!name||!phone||!address){showToast('من فضلك أكمل بيانات العميل المطلوبة');return}
- const lines=cart.map((x,i)=>(i+1)+') '+x.product.name+' | كود '+(x.product.sku||'—')+' | '+(x.size?'المقاس '+x.size+' | ':'')+(x.color?'اللون '+x.color+' | ':'')+'الكمية '+x.qty+' | '+money(Number(x.product.price)*x.qty));
+ const lines=cart.map((x,i)=>(i+1)+') '+x.product.name+' | كود '+(x.product.sku||'—')+' | '+(x.size?'المقاس '+x.size+' | ':'')+'الصورة المختارة رقم '+(x.image_index||1)+' | '+(x.image_url?'رابط الصورة: '+x.image_url+' | ':'')+'الكمية '+x.qty+' | '+money(Number(x.product.price)*x.qty));
  const total=cart.reduce((sum,x)=>sum+Number(x.product.price||0)*x.qty,0);
  trackEvent('checkout_started');
  const message='مرحبًا STAR FASHION، أريد تأكيد الطلب التالي:\nبيانات العميل:\nالاسم: '+name+'\nرقم الموبايل: '+phone+'\nالعنوان: '+address+(notes?'\nملاحظات: '+notes:'')+'\n\nتفاصيل الطلب:\n'+lines.join('\n')+'\nالإجمالي: '+money(total)+'\nمن فضلكم أكدوا التوافر والتفاصيل.';
