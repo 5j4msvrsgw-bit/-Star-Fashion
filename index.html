@@ -120,6 +120,14 @@ header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.88);backdrop-filt
 .social-handle{display:block;color:#999;font-size:12px;direction:ltr;text-align:right}
 .arrow{color:var(--orange);font-size:20px}
 
+
+.review-section{margin:68px 0 0;padding:34px 24px;text-align:center;border:1px solid rgba(240,90,32,.35);border-radius:20px;background:radial-gradient(ellipse at top,rgba(240,90,32,.12),#101010 68%)}
+.review-section h2{font-size:clamp(25px,4vw,36px);font-weight:950;margin-bottom:8px}
+.review-section p{color:#bbb;font-size:14px;margin:0 auto 20px;max-width:520px}
+.review-section .btn{background:var(--orange);color:#fff}
+.review-stars{color:#ffb547;font-size:25px;letter-spacing:4px;margin-bottom:8px}
+@media(max-width:700px){.review-section{margin-top:48px;padding:28px 18px}.review-section p{font-size:13px}}
+
 footer{margin-top:70px;padding:25px 0 35px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center;color:#888;font-size:12px}
 footer strong{color:#fff;letter-spacing:1px}
 .store-link{color:#aaa;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 15px;font-size:12px;white-space:nowrap;transition:.2s}
@@ -196,6 +204,13 @@ footer{margin-top:50px;display:flex;flex-direction:column;text-align:center}foot
         </a>
       </div>
     </section>
+    <section class="review-section" aria-label="تقييم ستار فاشون على Google">
+      <div class="review-stars" aria-hidden="true">★★★★★</div>
+      <h2>رأيك يهمنا</h2>
+      <p>يسعدنا تشاركنا تجربتك مع STAR FASHION. اضغط على الزر لفتح موقعنا على Google، ثم اختر كتابة مراجعة.</p>
+      <a class="btn" href="https://share.google/VpkhCOX70dayW75qu" target="_blank" rel="noopener">قيّم تجربتك على Google</a>
+    </section>
+
     <section class="contact">
       <div><h2>مستنيين زيارتك</h2><p>مول صيدناوي · العتبة · الدور الثاني · مكتب 25</p></div>
       <div class="contact-actions">
