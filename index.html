@@ -111,11 +111,15 @@ header{position:sticky;top:0;z-index:10;background:rgba(8,8,8,.88);backdrop-filt
 .social-card{min-height:86px;background:#111;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;transition:.2s}
 .social-card:hover{border-color:rgba(240,90,32,.65);transform:translateY(-2px)}
 .social-card.telegram-feature{grid-column:1/-1;background:linear-gradient(110deg,rgba(22,138,203,.22),#111 62%);border-color:rgba(35,160,220,.65);min-height:104px}
-.social-card.telegram-feature .social-icon{background:#168acb;width:50px;height:50px}
+.social-card.telegram-feature .social-icon{background:#229ED9;width:50px;height:50px;font-size:25px}
 .social-card.telegram-feature .social-name{font-size:18px}
 .social-card.telegram-feature .social-handle{color:#c5ddeb}
 .social-info{display:flex;align-items:center;gap:13px}
-.social-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--orange);font-weight:900}
+.social-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#202020;color:#fff;font-size:21px;flex:0 0 auto}
+.social-icon.telegram{background:#229ED9}.social-icon.whatsapp{background:#25D366;color:#fff}.social-icon.tiktok{background:#050505;border:1px solid #333}.social-icon.facebook{background:#0866FF}
+.social-icon i{line-height:1}
+.btn i{font-size:17px;margin-left:9px}
+.review-section .btn i{font-size:17px}
 .social-name{font-size:15px;font-weight:900}
 .social-handle{display:block;color:#999;font-size:12px;direction:ltr;text-align:right}
 .arrow{color:var(--orange);font-size:20px}
@@ -145,6 +149,7 @@ footer strong{color:#fff;letter-spacing:1px}
 footer{margin-top:50px;display:flex;flex-direction:column;text-align:center}footer span{display:block;margin-top:8px}.store-link{margin-top:14px}
 }
 </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
@@ -172,8 +177,8 @@ footer{margin-top:50px;display:flex;flex-direction:column;text-align:center}foot
           <h1>خليك <span>Star.</span></h1>
           <p>شاهد أحدث الموديلات الرجالي والأسعار والمقاسات على قناة Star Fashion في تيليجرام.</p>
           <div class="buttons">
-            <a class="btn btn-primary" href="https://t.me/STARFASHI6542" target="_blank" rel="noopener">شاهد الموديلات على تيليجرام</a>
-            <a class="btn btn-secondary" href="https://wa.me/201015804519" target="_blank" rel="noopener">تواصل معنا</a>
+            <a class="btn btn-primary" href="https://t.me/STARFASHI6542" target="_blank" rel="noopener"><i class="fa-brands fa-telegram" aria-hidden="true"></i>شاهد الموديلات على تيليجرام</a>
+            <a class="btn btn-secondary" href="https://wa.me/201015804519" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>تواصل معنا</a>
           </div>
         </div>
       </div>
@@ -191,16 +196,16 @@ footer{margin-top:50px;display:flex;flex-direction:column;text-align:center}foot
       </div>
       <div class="social-grid">
         <a class="social-card telegram-feature" href="https://t.me/STARFASHI6542" target="_blank" rel="noopener">
-          <div class="social-info"><div class="social-icon">TG</div><div><div class="social-name">Telegram</div><span class="social-handle">أحدث الموديلات · الأسعار · المقاسات</span></div></div><div class="arrow">←</div>
+          <div class="social-info"><div class="social-icon telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i></div><div><div class="social-name">Telegram</div><span class="social-handle">أحدث الموديلات · الأسعار · المقاسات</span></div></div><div class="arrow">←</div>
         </a>
         <a class="social-card" href="https://wa.me/201015804519" target="_blank" rel="noopener">
-          <div class="social-info"><div class="social-icon">WA</div><div><div class="social-name">WhatsApp</div><span class="social-handle">01015804519</span></div></div><div class="arrow">←</div>
+          <div class="social-info"><div class="social-icon whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div><div><div class="social-name">WhatsApp</div><span class="social-handle">01015804519</span></div></div><div class="arrow">←</div>
         </a>
         <a class="social-card" href="https://www.tiktok.com/@ahmed_abaza010" target="_blank" rel="noopener">
-          <div class="social-info"><div class="social-icon">TT</div><div><div class="social-name">TikTok</div><span class="social-handle">@ahmed_abaza010</span></div></div><div class="arrow">←</div>
+          <div class="social-info"><div class="social-icon tiktok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></div><div><div class="social-name">TikTok</div><span class="social-handle">@ahmed_abaza010</span></div></div><div class="arrow">←</div>
         </a>
         <a class="social-card" href="https://www.facebook.com/share/1D2sK4tKBd/?mibextid=wwXIfr" target="_blank" rel="noopener">
-          <div class="social-info"><div class="social-icon">f</div><div><div class="social-name">Facebook</div><span class="social-handle">Star Fashion</span></div></div><div class="arrow">←</div>
+          <div class="social-info"><div class="social-icon facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></div><div><div class="social-name">Facebook</div><span class="social-handle">Star Fashion</span></div></div><div class="arrow">←</div>
         </a>
       </div>
     </section>
@@ -208,14 +213,14 @@ footer{margin-top:50px;display:flex;flex-direction:column;text-align:center}foot
       <div class="review-stars" aria-hidden="true">★★★★★</div>
       <h2>رأيك يهمنا</h2>
       <p>يسعدنا تشاركنا تجربتك مع STAR FASHION. اضغط على الزر لفتح موقعنا على Google، ثم اختر كتابة مراجعة.</p>
-      <a class="btn" href="https://g.page/r/CRLpRYc-JgTTEAE/review" target="_blank" rel="noopener">قيّم تجربتك على Google</a>
+      <a class="btn" href="https://g.page/r/CRLpRYc-JgTTEAE/review" target="_blank" rel="noopener"><i class="fa-brands fa-google" aria-hidden="true"></i>قيّم تجربتك على Google</a>
     </section>
 
     <section class="contact">
       <div><h2>مستنيين زيارتك</h2><p>مول صيدناوي · العتبة · الدور الثاني · مكتب 25</p></div>
       <div class="contact-actions">
-        <a class="btn btn-secondary" href="https://share.google/VpkhCOX70dayW75qu" target="_blank" rel="noopener">موقعنا على الخريطة</a>
-        <a class="btn btn-primary" href="https://wa.me/201015804519" target="_blank" rel="noopener">تواصل واتساب</a>
+        <a class="btn btn-secondary" href="https://share.google/VpkhCOX70dayW75qu" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>موقعنا على الخريطة</a>
+        <a class="btn btn-primary" href="https://wa.me/201015804519" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>تواصل واتساب</a>
       </div>
     </section>
   </main>
