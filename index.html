@@ -238,5 +238,37 @@ footer{margin-top:50px;display:flex;flex-direction:column;text-align:center}foot
 
   <footer><strong>STAR FASHION</strong><span>مول صيدناوي · العتبة · الدور الثاني · مكتب 25</span><span>© 2026 STAR FASHION</span><a class="store-link" href="./products.html">المتجر الإلكتروني · تسوق أونلاين</a></footer>
 
+
+<script>
+/* Star Fashion landing-page analytics */
+(()=>{
+ const URL='https://kqhqjxvtxemleuujfesf.supabase.co';
+ const KEY='sb_publishable_f4rVq8Q9oGqaaCWac1dmQA_SmeVwPsi';
+ const headers={apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'};
+ const getId=(key)=>{try{let v=localStorage.getItem(key);if(!v){v=crypto.randomUUID();localStorage.setItem(key,v)}return v}catch(_){return crypto.randomUUID()}};
+ const session=getId('sf_analytics_session');
+ let visitor='returning';
+ try{if(!localStorage.getItem('sf_analytics_first_seen')){localStorage.setItem('sf_analytics_first_seen',new Date().toISOString());visitor='new'}}catch(_){visitor='new'}
+ const ua=navigator.userAgent||'';
+ const device=/iPad|Tablet|PlayBook/i.test(ua)?'tablet':/Mobi|Android|iPhone/i.test(ua)?'mobile':/Windows|Macintosh|Linux/i.test(ua)?'desktop':'other';
+ const params=new URLSearchParams(location.search);
+ const source=(params.get('utm_source')||(document.referrer?(()=>{try{return new URL(document.referrer).hostname}catch(_){return 'referral'}})():'direct')).slice(0,100);
+ const referrer=document.referrer?(()=>{try{return new URL(document.referrer).origin}catch(_){return null}})():null;
+ function track(type){
+   try{fetch(URL+'/rest/v1/store_analytics_events',{method:'POST',headers,body:JSON.stringify({session_id:session,event_type:type,page_path:location.pathname,product_id:null,referrer,utm_source:source,device_type:device,visitor_type:visitor})}).catch(()=>{})}catch(_){}
+ }
+ const targets=[['t.me','telegram'],['wa.me','whatsapp'],['tiktok.com','tiktok'],['facebook.com','facebook'],['g.page','google_reviews'],['share.google','maps'],['tel:','phone']];
+ track('page_view');
+ document.addEventListener('click',e=>{
+   const link=e.target.closest&&e.target.closest('a[href]');
+   if(!link)return;
+   const href=link.getAttribute('href')||'';
+   let label=href.startsWith('./products.html')?'store':'other';
+   for(const [match,name] of targets){if(href.includes(match)){label=name;break}}
+   if(label!=='other')track('redirect_click_'+label);
+ },true);
+})();
+</script>
+
 </body>
 </html>
